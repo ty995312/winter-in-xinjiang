@@ -4,17 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>北疆冬日画册 · 照片与画</title>
-<meta name="description" content="从雪山下的灯火到赛里木湖边的击掌。翻开八幅冬日回忆，看看照片里的风景怎样变成画。">
+<meta name="description" content="从舷窗下的雪山到赛里木湖边的击掌。翻开十三组照片与画，重走这段北疆冬日旅程。">
 <meta name="theme-color" content="#e6dccf">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="北疆冬日画册">
 <meta property="og:description" content="翻过雪山和小城，最后在赛里木湖边击个掌。">
-<meta property="og:image" content="https://ty995312.github.io/winter-in-xinjiang/media/town-art.webp">
+<meta property="og:image" content="https://ty995312.github.io/winter-in-xinjiang/media/jeep-art.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="preload" href="media/linen.webp" as="image">
-<link rel="preload" href="media/sayram-background.webp" as="image" fetchpriority="low">
 <style>
 *{box-sizing:border-box}
 html{background:#e6dccf;color:#2c4159;font-family:"Noto Serif SC","Songti SC",SimSun,serif}
@@ -40,17 +39,10 @@ button:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
 .chips{width:8.7cqw;aspect-ratio:3;overflow:hidden;flex:none}
 .chips img{width:100%;height:200%}
 .second .chips img{transform:translateY(-50%)}
-.motion-host{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cast,.motion-host canvas,.film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .tall .picture{top:6.9%;height:78%;width:auto;aspect-ratio:3/4;left:50%;transform:translateX(-50%)}
 .tall .credit{left:22.5%;width:55%;top:90.2%}
 .wide .picture{width:90%;left:5%;top:19.4%;aspect-ratio:16/9}
 .wide .credit{left:5%;width:90%;top:81.2%}
-.motion-button{position:absolute;bottom:3%;left:2.5%;display:grid;place-items:center;width:clamp(27px,2.5cqw,44px);aspect-ratio:1;border-radius:50%;background:#fcf6e7e3;color:#283d4f;box-shadow:0 1px 5px #17273732}
-.motion-button:before{content:"";position:absolute;inset:-6px;border-radius:50%}
-.motion-button:hover{background:#fcf6e7}
-.motion-button svg{display:none;fill:currentColor;width:48%}
-.motion-button[data-state="paused"] .play,.motion-button[data-state="playing"] .pause,.motion-button[data-state="ended"] .replay{display:block}
 @property --shade{syntax:"<number>";inherits:true;initial-value:0}
 .turn{position:absolute;top:12.65%;left:50%;width:44.02%;height:73.46%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none;z-index:3}
 .turn.reverse{transform-origin:right center;left:5.98%}
@@ -70,13 +62,7 @@ button:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
 .controls button:disabled{cursor:default;opacity:.29}
 .controls svg,.close svg{width:45%;fill:none;stroke:currentColor;stroke-width:1.5}
 .controls output{white-space:nowrap;font:italic clamp(14px,1.18cqw,23px)/1 Baskerville,"Times New Roman",serif;letter-spacing:.1em}
-.to-lake{position:absolute;right:6.1%;bottom:1.5%;height:clamp(36px,3.1cqw,58px);display:flex;gap:.6em;align-items:center;color:#333634;font-size:clamp(12px,1.03cqw,18px);letter-spacing:.12em;text-shadow:0 1px 2px #fff9}
-.to-lake svg{width:1.35em;height:1.35em}
-.to-lake:hover{text-decoration:underline;text-underline-offset:.3em}
-.motion-button,.compare .motion-button{touch-action:manipulation}
-.film{background:transparent}
-.export .to-lake{display:none}
-@media screen and (min-aspect-ratio:1/1) and (max-height:480px){.controls,.to-lake{bottom:0}.controls button,.to-lake{height:32px}.controls button{width:32px}}
+@media screen and (min-aspect-ratio:1/1) and (max-height:480px){.controls{bottom:0}.controls button{width:32px}}
 dialog{padding:0;border:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:#101a27f7;color:#f6f0e8;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:env(safe-area-inset-bottom)}
 .close{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));background:#121a2a88;z-index:2;width:44px}
@@ -85,8 +71,6 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
 .compare{display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px;letter-spacing:.06em}
 .compare button{border:1px solid #f9f0de80;border-radius:24px;padding:9px 16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .compare button:hover{background:#f9f0de1a}
-.compare .motion-button{position:relative;inset:auto;width:38px;padding:0;border:0}
-.compare .motion-button:hover{background:#fff}
 @media(max-width:430px){.compare{gap:12px;font-size:13px}}
 @media screen and (max-aspect-ratio:1/1){
   :where(html:not(.export)) .scene{width:min(100%,calc((100svh - 56px - env(safe-area-inset-bottom)) * .5628));aspect-ratio:941/1672;margin-bottom:calc(56px + env(safe-area-inset-bottom));touch-action:pinch-zoom}
@@ -112,17 +96,13 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
   :where(html:not(.export)) .number{font-size:3.65cqw}
   :where(html:not(.export)) .rule{width:4.2cqw}
   :where(html:not(.export)) .chips{width:16cqw}
-  :where(html:not(.export)) .motion-button{width:clamp(28px,7.3cqw,42px)}
   :where(html:not(.export)) .controls{bottom:-52px;gap:14px}
-  :where(html:not(.export)) .to-lake{right:4%;bottom:-52px;height:44px;gap:4px;font-size:12px;letter-spacing:.04em}
-  :where(html:not(.export)) .controls{gap:4px}
   :where(html:not(.export)) .controls button{width:44px}
   :where(html:not(.export)) .edge{left:14%;width:72%;height:7.8%}
   :where(html:not(.export)) .prev{top:1.5%;cursor:n-resize}
   :where(html:not(.export)) .next{top:auto;bottom:1.5%;cursor:s-resize}
 }
 @page{size:2000px 1120px;margin:0}
-@container (max-width:300px){.to-lake{font-size:0!important;right:5%!important}.to-lake svg{width:21px;height:21px}}
 .export body{display:block;min-height:0;background:#fff}
 .export .scene{width:100%;max-width:none;aspect-ratio:2000/1120;margin:0;overflow:hidden;break-inside:avoid}
 .export .linen{object-fit:fill}
@@ -130,7 +110,7 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .scene+.scene{break-before:page}
-  .controls,.edge,.motion-button,.motion-host,.to-lake,dialog{display:none!important}
+  .controls,.edge,dialog{display:none!important}
 }
 </style>
 </head>
@@ -141,18 +121,22 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
   <button id="show" aria-label="切换原照与改绘"><img id="art" alt=""><img id="photo" alt=""></button>
   <div class="compare"><span id="kind" aria-live="polite"></span><button id="hold"></button></div>
 </dialog>
-<script src="lake.js"></script>
 <script>
 const assets = { paper:'media/linen.webp', paint:'media/swatches.webp' };
 const views = [
+  {"name":"舷窗下的雪山","method":"木刻版画","left":"media/wings.webp","right":"media/wings-art.webp","alt":"机翼下，云雾从一层层蓝灰色雪峰之间漫过","palette":0,"shape":"tall"},
   {"name":"山下亮灯了","method":"粉彩水粉","left":"media/town.webp","right":"media/town-art.webp","alt":"暮色中的雪山下，一串暖黄的灯火弯弯曲曲穿过小城","palette":1,"shape":"tall"},
+  {"name":"三根线穿过雪原","method":"淡彩水墨","left":"media/ridge.webp","right":"media/ridge-art.webp","alt":"几根细细的电线横过山腰，围栏沿着雪坡一直延伸到远处","palette":0},
   {"name":"让羊群先过","method":"油画棒","left":"media/sheep.webp","right":"media/sheep-art.webp","alt":"羊群在白茫茫的雪地上走过","palette":0},
-  {"name":"扑通，一个接一个","method":"手绘插画","left":"media/four.webp","right":"media/four-art.webp","alt":"木屋亮着灯，四个朋友在雪地里排开，第一位举起了手","palette":1,"shape":"wide"},
+  {"name":"山路拐了个弯","method":"水彩画","left":"media/birch.webp","right":"media/birch-art.webp","alt":"几辆车沿着弯弯的雪路，穿过两旁落满雪的树林","palette":0,"shape":"tall"},
+  {"name":"红车也盖了被子","method":"油画棒","left":"media/red.webp","right":"media/red-art.webp","alt":"蓝色暮光里，停在木屋旁的红色越野车上积了一层雪","palette":1,"shape":"tall"},
+  {"name":"木屋顶上，满天星","method":"水粉画","left":"media/stars.webp","right":"media/stars-art.webp","alt":"山坡上是积雪的树林，星空下的木屋亮起一串暖灯","palette":1,"shape":"tall"},
   {"name":"雪人举起了手","method":"油彩画","left":"media/snowman.webp","right":"media/snowman-art.webp","alt":"飘雪中，一个小雪人高高举着树枝做的手","palette":1,"shape":"tall"},
   {"name":"阳光先到山顶","method":"木刻版画","left":"media/peak.webp","right":"media/peak-art.webp","alt":"木屋屋顶积着雪，远处山尖被阳光染成粉金色","palette":0,"shape":"tall"},
+  {"name":"阳光铺满山谷","method":"油彩画","left":"media/valley.webp","right":"media/valley-art.webp","alt":"太阳低悬，山谷里的积雪泛着淡金色，树影长长地拖在雪上","palette":1},
   {"name":"公路尽头的光","method":"水粉画","left":"media/road.webp","right":"media/road-paint.webp","alt":"雪地公路向远山延伸，低低的太阳照亮路边的黄色小屋","palette":1},
   {"name":"湖边的两个人","method":"套色版画","left":"media/lake.webp","right":"media/lake-print.webp","alt":"雪山之间的蓝色湖面，栈道边两个人相向而立","palette":0},
-  {"name":"在赛里木湖击个掌","method":"版画动画","left":"media/jeep.webp","right":"media/sayram-background.webp","alt":"红色越野车停在蓝色湖岸，四个人在雪山前两两击掌","palette":0,"shape":"wide","motion":"jeep","clip":"sayram.mp4","time":11.65}
+  {"name":"赛里木湖的美好时刻","method":"套色版画","left":"media/jeep.webp","right":"media/jeep-art.webp","alt":"红色越野车停在蓝色湖岸，四个人在雪山前两两击掌","palette":0,"shape":"wide"}
 ];
 const pages = document.querySelector('#pages'), detail = document.querySelector('#detail');
 const mode = new URL(location.href).searchParams.get('print');
@@ -172,9 +156,16 @@ function picture(target,cls,src,alt=''){
   img.draggable=false;
   return img;
 }
-const hashIndex=()=>Math.max(0,Math.min(views.length-1,(/^#[1-8]$/.test(location.hash)?Number(location.hash.slice(1)):1)-1));
-let active=hashIndex(), busy=false, ignoreUntil=0, start=null, book, controls, edges, buttons, shortcut;
-let releaseMotion=null, preload=[];
+// The original shared #8 URL pointed to the high five by the lake.
+function hashIndex(){
+  const key=location.hash.slice(1);
+  if(key==='8'||key==='sayram')return views.length-1;
+  if(key==='snowman')return 7;
+  const n=Number(key);
+  return Number.isInteger(n)&&n>=1&&n<=views.length?n-1:0;
+}
+let active=hashIndex(), busy=false, ignoreUntil=0, start=null, book, controls, edges, buttons;
+let preload=[];
 function leaf(parent,n,side,moving=false){
   const item=views[n], original=side==='left', label=original?'原照':item.method+'改绘';
   const page=tag('div','leaf '+side+(item.palette===1?' second':''),parent);
@@ -189,12 +180,6 @@ function leaf(parent,n,side,moving=false){
     target.onclick=()=>{if(!busy) expand(n,original)};
   }
   picture(target,'plate',item[side],label+'，'+item.alt);
-  if(!original&&item.motion){
-    const still=tag('canvas','cast',pane);
-    still.setAttribute('aria-hidden','true');
-    still.width=1672;still.height=941;
-    drawLake(still.getContext('2d'),item.time);
-  }
   const caption=tag('div','credit',page);
   if(original){
     tag('span','number',caption).textContent=number(n+1);
@@ -215,39 +200,10 @@ function scene(n){
   leaf(s,n,'right');
   return s;
 }
-function mountMotion(item){
-  if(!item.motion||typeof window.attachMotion!=='function')return;
-  const pane=book.querySelector('.right .picture');
-  const host=tag('div','motion-host',pane);
-  host.setAttribute('aria-hidden','true');
-  const button=tag('button','motion-button',pane);
-  button.innerHTML='<svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z"/></svg>'+
-    '<svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>'+
-    '<svg class="replay" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>';
-  button.setState=state=>{
-    const label={paused:'播放动画',playing:'暂停动画',ended:'重新播放'}[state];
-    if(!label)return;
-    button.dataset.state=state;
-    button.title=label;
-    button.setAttribute('aria-label',label);
-  };
-  button.setState('paused');
-  let cleanup;
-  releaseMotion=()=>{
-    try{if(typeof cleanup==='function')cleanup()}catch(error){console.warn(error)}
-    host.remove();
-    button.remove();
-    releaseMotion=null;
-  };
-  try{cleanup=window.attachMotion(host,button,item)}
-  catch(error){releaseMotion();console.warn(error)}
-}
 function update(){
-  shortcut.hidden=active===views.length-1;
   controls.querySelector('output').textContent=number(active+1)+' / '+number(views.length);
   book.setAttribute('aria-label',views[active].name);
   edges.forEach((e,i)=>{e.hidden=buttons[i].disabled=(i?active===views.length-1:active===0)});
-  mountMotion(views[active]);
   preload=[];
   for(const item of [views[active-1],views[active+1]]){
     if(!item)continue;
@@ -263,7 +219,6 @@ async function go(n){
   busy=true;
   const ready=[views[n].left,views[n].right].map(src=>{const pic=new Image();pic.src=src;return pic.decode().catch(()=>{})});
   await Promise.race([Promise.all(ready),new Promise(resolve=>setTimeout(resolve,1200))]);
-  if(releaseMotion)releaseMotion();
   const reverse=n<active, from=reverse?'left':'right', to=reverse?'right':'left';
   const oldFront=book.querySelector('.'+from),oldBack=book.querySelector('.'+to);
   const sheet=tag('div','turn'+(reverse?' reverse':''),book);
@@ -285,7 +240,7 @@ async function go(n){
   oldBack.replaceWith(leaf(book,n,to));
   sheet.remove();
   active=n;
-  if(location.protocol!=='file:')history.replaceState(null,'','#'+(active+1));
+  if(location.protocol!=='file:')history.replaceState(null,'',active===7?'#snowman':'#'+(active+1));
   busy=false;
   update();
 }
@@ -296,11 +251,8 @@ function refresh(){
   const showPhoto=mainPhoto!==pressed;
   photo.hidden=!showPhoto;
   art.hidden=showPhoto;
-  const cast=show.querySelector('.cast');
-  if(cast)cast.hidden=showPhoto;
   kind.textContent=showPhoto?'原照':views[active].method;
   hold.textContent=mainPhoto?'按住看改绘':'按住看原照';
-  if(detail.open)detail.dispatchEvent(new Event('compare'));
 }
 function expand(n,original){
   mainPhoto=original;
@@ -341,9 +293,6 @@ if(mode){
   else scene(views[Number(mode)-1]?Number(mode)-1:0);
 }else{
   book=scene(active);
-  shortcut=tag('button','to-lake',book);
-  shortcut.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 7.7L17 12 10 16.3Z" fill="currentColor"/></svg>湖边短片';
-  shortcut.onclick=()=>go(views.length-1);
   window.addEventListener('hashchange',()=>go(hashIndex()));
   edges=[-1,1].map(step=>{
     const edge=tag('button','edge '+(step===1?'next':'prev'),book);
