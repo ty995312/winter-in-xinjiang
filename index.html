@@ -10,13 +10,13 @@
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="北疆冬日画册">
 <meta property="og:description" content="翻过雪山和小城，最后在赛里木湖边击个掌。">
-<meta property="og:image" content="https://ty995312.github.io/winter-in-xinjiang/media/jeep-art.webp">
+<meta property="og:image" content="https://ty995312.github.io/winter-in-xinjiang/media/jeep-man.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:,">
 <link rel="preload" href="media/linen.webp" as="image">
 <style>
 *{box-sizing:border-box}
-html{background:#e6dccf;color:#2c4159;font-family:"Noto Serif SC","Songti SC",SimSun,serif}
+html{background:#e6dccf;color:#2c4159;font-family:"Noto Serif SC","Songti SC",SimSun,serif;-webkit-text-size-adjust:100%}
 body,h1,p,figure{margin:0}
 body{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#e6dccf}
 img{display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
@@ -98,45 +98,69 @@ button:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
 .controls svg,.close svg{width:45%;fill:none;stroke:currentColor;stroke-width:1.5;pointer-events:none}
 .controls output{white-space:nowrap;font:italic clamp(14px,1.18cqw,23px)/1 Baskerville,"Times New Roman",serif;letter-spacing:.1em}
 .controls output.front{font:normal clamp(15px,1.28cqw,24px)/1 STKaiti,KaiTi,"Songti SC",serif;min-width:3.6em;text-align:center}
-@media screen and (min-aspect-ratio:1/1) and (max-height:480px){.controls{bottom:0}.controls button{width:32px}}
-dialog{padding:0;border:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:#101a27f7;color:#f6f0e8;overflow:hidden}
-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:env(safe-area-inset-bottom)}
-.close{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));background:#121a2a88;z-index:2;width:44px}
-#show{width:min(96vw,calc((100dvh - 116px - env(safe-area-inset-bottom))*var(--ratio,1.33333)));aspect-ratio:var(--ratio,1.33333);position:relative;cursor:pointer}
+/* The book and the full-screen comparison share the same reading direction. */
+:root{--view-w:100vw;--view-h:100vh;--foot:env(safe-area-inset-bottom,0px);--head:env(safe-area-inset-top,0px);
+  --side:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+:root.sideways{--view-w:100vh;--view-h:100vw;--foot:0px;--head:0px;--side:max(env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px))}
+@supports (height:100dvh){
+  :root{--view-w:100dvw;--view-h:100dvh}
+  :root.sideways{--view-w:100dvh;--view-h:100dvw}
+}
+dialog{padding:0;border:0;margin:0;inset:0 auto auto 0;width:var(--view-w);height:var(--view-h);max-width:none;max-height:none;background:#101a27f7;color:#f6f0e8;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:var(--foot)}
+.close{position:absolute;right:max(14px,var(--side));top:max(14px,var(--head));background:#121a2a88;z-index:2;width:44px}
+#show{width:min(calc(var(--view-w) * .96),calc((var(--view-h) - 116px - var(--foot))*var(--ratio,1.33333)));aspect-ratio:var(--ratio,1.33333);position:relative;cursor:pointer}
 #show img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 .compare{display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px;letter-spacing:.06em}
 .compare button{border:1px solid #f9f0de80;border-radius:24px;padding:9px 16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .compare button:hover{background:#f9f0de1a}
-@media(max-width:430px){.compare{gap:12px;font-size:13px}}
-@media screen and (max-aspect-ratio:1/1){
-  :where(html:not(.export)) .scene{width:min(100%,calc((100svh - 56px - env(safe-area-inset-bottom)) * .5628));aspect-ratio:941/1672;margin-bottom:calc(56px + env(safe-area-inset-bottom));touch-action:pinch-zoom}
-  :where(html:not(.export)) .linen{width:177.683%;height:56.28%;left:100%;transform-origin:top left;transform:rotate(90deg)}
-  :where(html:not(.export)) .leaf,:where(html:not(.export)) .turn{left:13.89%;width:73.46%;height:44.02%}
-  :where(html:not(.export)) .left,:where(html:not(.export)) .turn.reverse{top:5.98%;right:auto;left:13.89%}
-  :where(html:not(.export)) .right,:where(html:not(.export)) .turn{top:50%}
-  :where(html:not(.export)) .turn{transform-origin:center top}
-  :where(html:not(.export)) .turn.reverse{transform-origin:center bottom}
-  :where(html:not(.export)) .turn .leaf:last-child{transform:rotateX(180deg)}
-  :where(html:not(.export)) .turn .leaf .grain{left:117.22%;transform-origin:top left;transform:rotate(90deg)}
-  :where(html:not(.export)) .turn .left .grain{top:-13.585%}
-  :where(html:not(.export)) .turn .right .grain{top:-113.585%}
-  :where(html:not(.export)) .turn .leaf:after{background:linear-gradient(to bottom,#5f462933,transparent 15%,#fff1 63%,#42250122)}
-  :where(html:not(.export)) .turn .left:after{transform:scaleY(-1)}
-  :where(html:not(.export)) .picture{top:15%;width:89%;left:5.5%}
-  :where(html:not(.export)) .tall .picture{top:5%;height:77%;width:auto;left:50%}
-  :where(html:not(.export)) .wide .picture{top:21%;width:92%;left:4%}
-  :where(html:not(.export)) .credit{left:5.5%;width:89%;top:86.5%;font-size:3.2cqw;gap:1.9cqw;letter-spacing:.13em}
-  :where(html:not(.export)) .right .credit{font-size:2.75cqw;gap:1.9cqw}
-  :where(html:not(.export)) .tall .credit{width:76%;left:12%;top:89%}
-  :where(html:not(.export)) .wide .credit{width:92%;left:4%;top:78%}
-  :where(html:not(.export)) .number{font-size:3.65cqw}
-  :where(html:not(.export)) .rule{width:4.2cqw}
-  :where(html:not(.export)) .chips{width:16cqw}
-  :where(html:not(.export)) .controls{bottom:-52px;gap:14px}
-  :where(html:not(.export)) .controls button{width:44px}
-  :where(html:not(.export)) .edge{left:14%;width:72%;height:7.8%}
-  :where(html:not(.export)) .prev{top:1.5%;cursor:n-resize}
-  :where(html:not(.export)) .next{top:auto;bottom:1.5%;cursor:s-resize}
+@media screen{
+  html:not(.export) body{overflow:hidden}
+  html:not(.export) #pages{position:fixed;top:0;left:0;width:var(--view-w);height:var(--view-h);display:flex;
+    align-items:center;justify-content:center;overflow:hidden}
+  .sideways #pages,.sideways dialog[open]{transform-origin:0 0;transform:translateX(var(--view-h)) rotate(90deg)}
+  .sideways .scene{width:min(100%,calc(var(--view-h) * 1.7768));touch-action:pinch-zoom}
+}
+/* On a phone let the book fill the short dimension, with room below for a thumb. */
+@media screen and (max-height:540px),screen and (max-width:540px){
+  html:not(.export) #pages{padding:var(--head) max(0px,calc(var(--side) - 12px)) calc(32px + var(--foot));
+    background:repeating-linear-gradient(90deg,#6949250d 0 1px,transparent 1px 3px),
+      repeating-linear-gradient(#fff9ed33 0 1px,transparent 1px 3px),#ddd0bf}
+  html:not(.export) .scene{width:min(100%,calc((var(--view-h) - var(--head) - var(--foot) - 58px) * 2.3));flex:none;margin:0;touch-action:pinch-zoom}
+  html:not(.export) .linen{mask-image:linear-gradient(to right,transparent,#000 3.5% 96.5%,transparent),
+    linear-gradient(transparent,#000 10% 92%,transparent);mask-composite:intersect}
+  .controls{bottom:auto;top:88.1%;gap:12px;text-shadow:0 1px 3px #fffbef;
+    background:radial-gradient(ellipse closest-side,#fff5dfbf,transparent 120%)}
+  .controls button{width:44px}
+  .credit{font-size:1.95cqw;letter-spacing:.09em;gap:1.1cqw;white-space:nowrap}
+  .right .credit{font-size:1.7cqw;letter-spacing:.1em}
+  .tall .credit{left:16%;width:68%}
+  .number{font-size:2.1cqw}
+  .wide .picture{width:93%;left:3.5%;top:17.5%}
+  .wide .credit{left:3.5%;width:93%;top:82%}
+  dialog[open]{gap:8px}
+  #show{width:min(calc(var(--view-w) - 2 * var(--side)),calc((var(--view-h) - 62px - var(--foot))*var(--ratio,1.33333)))}
+  .compare{gap:14px;font-size:13px}
+  .compare button{min-height:40px}
+}
+#rotate{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:calc(26px + env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom));
+  background:radial-gradient(ellipse at 18% 9%,#fffbf0c9,transparent 65%),
+    repeating-linear-gradient(90deg,#69543a08 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(#fff7e939 0 1px,transparent 1px 4px),#e6dccf}
+#rotate .cover{width:min(80vw,44svh,425px);margin:auto auto clamp(28px,6svh,64px);container-type:inline-size}
+#rotate .postcard{width:100%;padding:3cqw 3cqw 0}
+#rotate img{aspect-ratio:1672/941}
+#rotate figcaption{display:flex;align-items:baseline;justify-content:space-between;padding:4.4cqw 2cqw 5cqw;
+  font:5.5cqw/1.2 "Kaiti SC",STKaiti,KaiTi,serif;letter-spacing:.13em}
+#rotate time{font:italic 3.8cqw/1.2 Baskerville,"Times New Roman",serif;letter-spacing:.09em;color:#815638}
+#rotate h1{font-size:clamp(20px,5.6vw,26px);font-weight:500;letter-spacing:.11em;margin:12px 0 4px}
+#rotate svg{width:66px;flex:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#manual{margin-bottom:auto;padding:12px;min-height:44px;font-size:14px;letter-spacing:.05em;color:#735031}
+#manual span{border-bottom:1px solid #a58566;padding-bottom:2px}
+@media (prefers-reduced-motion:no-preference){
+  #rotate g{transform-origin:36px 35px;animation:tilt 2.7s ease-in-out 2}
+  @keyframes tilt{0%,15%{transform:rotate(-90deg)}60%,100%{transform:rotate(0deg)}}
 }
 @page{size:2000px 1120px;margin:0}
 .export body{display:block;min-height:0;background:#fff}
@@ -146,11 +170,26 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .scene+.scene{break-before:page}
-  .controls,.edge,dialog{display:none!important}
+  #rotate,.controls,.edge,dialog{display:none!important}
 }
 </style>
 </head>
 <body>
+<section id="rotate" hidden aria-labelledby="rotate-title">
+  <div class="cover">
+    <figure class="postcard">
+      <img alt="四个朋友在赛里木湖边击掌">
+      <figcaption>北疆冬日画册<time datetime="2026-12">2026.12.05 — 12.12</time></figcaption>
+    </figure>
+  </div>
+  <svg aria-hidden="true" viewBox="0 0 72 66" fill="none" stroke="currentColor">
+    <g><rect x="9" y="20" width="54" height="30" rx="5" fill="#fff8e9"/>
+      <path d="M57 30v10M17 27h15c3 0 4 1 4 3 0-2 1-3 4-3h12v15H40q-4 0-4 2 0-2-4-2H17zM36 30v14" stroke-width="1.4"/></g>
+    <path d="M43 5q14 1 18 10l-7-1m7 1 1-7M29 64q-14-1-18-10l7 1m-7-1-1 7" stroke="#a85a37"/>
+  </svg>
+  <h1 id="rotate-title">请将手机横过来</h1>
+  <button id="manual">已锁定竖屏？<span>手动横看</span></button>
+</section>
 <main id="pages" aria-label="新疆，照片与画"></main>
 <template id="wish-left">
   <div class="exchange question">
@@ -201,11 +240,12 @@ const views = [
   {"name":"阳光铺满山谷","method":"油彩画","left":"media/valley.webp","right":"media/valley-art.webp","alt":"太阳低悬，山谷里的积雪泛着淡金色，树影长长地拖在雪上","palette":1},
   {"name":"公路尽头的光","method":"水粉画","left":"media/road.webp","right":"media/road-paint.webp","alt":"雪地公路向远山延伸，低低的太阳照亮路边的黄色小屋","palette":1},
   {"name":"湖边的两个人","method":"套色版画","left":"media/lake.webp","right":"media/lake-print.webp","alt":"雪山之间的蓝色湖面，栈道边两个人相向而立","palette":0},
-  {"name":"赛里木湖的美好时刻","method":"套色版画","left":"media/jeep.webp","right":"media/jeep-art.webp","alt":"红色越野车停在蓝色湖岸，四个人在雪山前两两击掌","palette":0,"shape":"wide"}
+  {"name":"赛里木湖的美好时刻","method":"套色版画","left":"media/jeep.webp","right":"media/jeep-man.webp","alt":"四个朋友在赛里木湖边两两击掌，红衣男生身旁停着红色越野车","palette":0,"shape":"wide"}
 ];
 const pages = document.querySelector('#pages'), detail = document.querySelector('#detail');
 const mode = new URL(location.href).searchParams.get('print');
-const portrait = matchMedia('screen and (max-aspect-ratio:1/1)');
+const portrait = matchMedia('screen and (orientation:portrait) and (max-width:600px), screen and (orientation:portrait) and (pointer:coarse)');
+const rotate = document.querySelector('#rotate');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const number = n=>String(n).padStart(2,'0');
 const tag = (name,cls,parent)=>{
@@ -307,9 +347,9 @@ async function go(n){
   leaf(sheet,n,to,true);
   oldFront.replaceWith(leaf(book,n,from));
   if(!reduced.matches&&sheet.animate){
-    const axis=portrait.matches?'X':'Y', dir=(reverse?1:-1)*(portrait.matches?-1:1);
+    const dir=reverse?1:-1;
     const stop=()=>animation.finish();
-    const frame=(deg,shade,offset)=>({transform:'rotate'+axis+'('+dir*deg+'deg)','--shade':String(shade),offset});
+    const frame=(deg,shade,offset)=>({transform:'rotateY('+dir*deg+'deg)','--shade':String(shade),offset});
     const animation=sheet.animate([
       frame(0,0,0),frame(75,1,.45),frame(120,.62,.62),frame(180,0,1)
     ],{duration:870,easing:'cubic-bezier(.34,.07,.23,1)',fill:'both'});
@@ -367,6 +407,16 @@ hold.onkeydown=e=>{
 hold.onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}};
 hold.onclick=e=>{if(e.detail===0)toggle()};
 hold.oncontextmenu=e=>e.preventDefault();
+function readingMode(manual=false){
+  const sideways=manual&&portrait.matches;
+  const prompt=portrait.matches&&!sideways;
+  start=null;
+  if(detail.open)detail.close();
+  document.documentElement.classList.toggle('sideways',sideways);
+  if(prompt&&!rotate.querySelector('img').src)rotate.querySelector('img').src=views[views.length-1].right;
+  rotate.hidden=!prompt;
+  pages.inert=pages.hidden=prompt;
+}
 if(mode){
   document.documentElement.classList.add('export');
   if(mode==='all'){
@@ -374,6 +424,9 @@ if(mode){
     views.forEach((_,i)=>scene(i));
   }else scene(views[Number(mode)-1]?Number(mode)-1:intro);
 }else{
+  readingMode();
+  portrait.addEventListener('change',()=>readingMode());
+  document.querySelector('#manual').onclick=()=>readingMode(true);
   book=scene(active);
   window.addEventListener('hashchange',()=>go(hashIndex()));
   edges=[-1,1].map(step=>{
@@ -411,18 +464,19 @@ if(mode){
       tappedButton.click();
       return;
     }
-    const distance=Math.abs(dx)>1.4*Math.abs(dy)?dx:portrait.matches&&Math.abs(dy)>1.4*Math.abs(dx)?dy:0;
-    if(Math.abs(distance)>38){
+    // A locked portrait webview rotates the whole reader clockwise, including the swipe axis.
+    const [distance,cross]=document.documentElement.classList.contains('sideways')?[dy,dx]:[dx,dy];
+    if(Math.abs(distance)>38&&Math.abs(distance)>1.4*Math.abs(cross)){
       ignoreUntil=performance.now()+460;
       go(active+(distance<0?1:-1));
     }
   },{passive:false});
   document.addEventListener('keydown',e=>{
-    if(e.metaKey||e.ctrlKey||e.altKey)return;
-    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&!(portrait.matches&&['ArrowUp','ArrowDown'].includes(e.key)))return;
+    if(pages.hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
     e.preventDefault();
     if(detail.open){toggle();return}
-    go(active+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1));
+    go(active+(e.key==='ArrowRight'?1:-1));
   });
 }
 </script>
