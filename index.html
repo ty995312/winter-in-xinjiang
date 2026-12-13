@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北疆冬日画册 · 照片与画</title>
+<meta name="description" content="从雪山下的灯火到赛里木湖边的击掌。翻开八幅冬日回忆，看看照片里的风景怎样变成画。">
+<meta name="theme-color" content="#e6dccf">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="北疆冬日画册">
+<meta property="og:description" content="翻过雪山和小城，最后在赛里木湖边击个掌。">
+<meta property="og:image" content="https://ty995312.github.io/winter-in-xinjiang/media/town-art.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<link rel="preload" href="media/linen.webp" as="image">
+<link rel="preload" href="media/sayram-background.webp" as="image" fetchpriority="low">
+<style>
+*{box-sizing:border-box}
+html{background:#e6dccf;color:#2c4159;font-family:"Noto Serif SC","Songti SC",SimSun,serif}
+body,h1,p,figure{margin:0}
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#e6dccf}
+img{display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+button{padding:0;appearance:none;background:none;color:inherit;border:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
+[hidden]{display:none!important}
+#pages{width:100%;min-width:0}
+.scene{width:min(100%,177.68svh);aspect-ratio:1672/941;position:relative;isolation:isolate;container-type:inline-size;margin:auto;touch-action:pan-y pinch-zoom;perspective:215cqw}
+.linen{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.leaf{position:absolute;width:44.02%;height:73.46%;top:12.65%;color:#273e59}
+.left{right:50%}.right{left:50%}
+.picture{position:absolute;width:87%;left:6.5%;top:11.5%;aspect-ratio:4/3}
+.zoom,.plate{display:block;width:100%;height:100%}
+.zoom{cursor:zoom-in;touch-action:inherit}
+.plate{object-fit:contain}
+.credit{width:87%;left:6.5%;position:absolute;top:89.15%;transform:translateY(-50%);display:flex;gap:1.05cqw;align-items:center;font-weight:500;font-size:1.36cqw;letter-spacing:.21em;line-height:1.4}
+.number{font:italic 1.52cqw/1 Baskerville,"Baskerville Old Face","Times New Roman",serif;font-variant-numeric:lining-nums;letter-spacing:.035em}
+.rule{height:1px;width:2.3cqw;background:currentColor;opacity:.58;flex:none}
+.right .credit{justify-content:flex-end;font-size:1.08cqw;letter-spacing:.19em;color:#394c61;margin-left:.18em;gap:.98cqw}
+.chips{width:8.7cqw;aspect-ratio:3;overflow:hidden;flex:none}
+.chips img{width:100%;height:200%}
+.second .chips img{transform:translateY(-50%)}
+.motion-host{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cast,.motion-host canvas,.film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.tall .picture{top:6.9%;height:78%;width:auto;aspect-ratio:3/4;left:50%;transform:translateX(-50%)}
+.tall .credit{left:22.5%;width:55%;top:90.2%}
+.wide .picture{width:90%;left:5%;top:19.4%;aspect-ratio:16/9}
+.wide .credit{left:5%;width:90%;top:81.2%}
+.motion-button{position:absolute;bottom:3%;left:2.5%;display:grid;place-items:center;width:clamp(27px,2.5cqw,44px);aspect-ratio:1;border-radius:50%;background:#fcf6e7e3;color:#283d4f;box-shadow:0 1px 5px #17273732}
+.motion-button:before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.motion-button:hover{background:#fcf6e7}
+.motion-button svg{display:none;fill:currentColor;width:48%}
+.motion-button[data-state="paused"] .play,.motion-button[data-state="playing"] .pause,.motion-button[data-state="ended"] .replay{display:block}
+@property --shade{syntax:"<number>";inherits:true;initial-value:0}
+.turn{position:absolute;top:12.65%;left:50%;width:44.02%;height:73.46%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none;z-index:3}
+.turn.reverse{transform-origin:right center;left:5.98%}
+.turn .leaf{inset:0;width:100%;height:100%;overflow:hidden;background:#f6eee0;border-radius:.18cqw;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 .2cqw 1.5cqw #33271925}
+.turn .grain{position:absolute;width:227.17%;height:136.13%;top:-17.22%;max-width:none}
+.turn .right .grain{right:0;transform:translateX(5.98%)}
+.turn .left .grain{left:0;transform:translateX(-5.98%)}
+.turn .leaf:last-child{transform:rotateY(180deg)}
+.turn .leaf:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#5f462933,transparent 15%,#fff1 63%,#42250122);opacity:var(--shade,0)}
+.turn .left:after{transform:scaleX(-1)}
+.edge{position:absolute;top:14%;height:72%;width:7.8%;z-index:2}
+.next{right:1.5%;cursor:e-resize}
+.prev{left:1.5%;cursor:w-resize}
+.controls{position:absolute;bottom:1.5%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:1cqw;color:#302b24;z-index:5}
+.controls button,.close{display:grid;place-items:center;width:clamp(36px,3.1cqw,58px);aspect-ratio:1;border-radius:50%;transition:background-color .2s}
+.controls button:hover:enabled{background:#fff9eb9e}
+.controls button:disabled{cursor:default;opacity:.29}
+.controls svg,.close svg{width:45%;fill:none;stroke:currentColor;stroke-width:1.5}
+.controls output{white-space:nowrap;font:italic clamp(14px,1.18cqw,23px)/1 Baskerville,"Times New Roman",serif;letter-spacing:.1em}
+.to-lake{position:absolute;right:6.1%;bottom:1.5%;height:clamp(36px,3.1cqw,58px);display:flex;gap:.6em;align-items:center;color:#333634;font-size:clamp(12px,1.03cqw,18px);letter-spacing:.12em;text-shadow:0 1px 2px #fff9}
+.to-lake svg{width:1.35em;height:1.35em}
+.to-lake:hover{text-decoration:underline;text-underline-offset:.3em}
+.motion-button,.compare .motion-button{touch-action:manipulation}
+.film{background:transparent}
+.export .to-lake{display:none}
+@media screen and (min-aspect-ratio:1/1) and (max-height:480px){.controls,.to-lake{bottom:0}.controls button,.to-lake{height:32px}.controls button{width:32px}}
+dialog{padding:0;border:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:#101a27f7;color:#f6f0e8;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:env(safe-area-inset-bottom)}
+.close{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));background:#121a2a88;z-index:2;width:44px}
+#show{width:min(96vw,calc((100dvh - 116px - env(safe-area-inset-bottom))*var(--ratio,1.33333)));aspect-ratio:var(--ratio,1.33333);position:relative;cursor:pointer}
+#show img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.compare{display:flex;align-items:center;justify-content:center;gap:18px;font-size:14px;letter-spacing:.06em}
+.compare button{border:1px solid #f9f0de80;border-radius:24px;padding:9px 16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.compare button:hover{background:#f9f0de1a}
+.compare .motion-button{position:relative;inset:auto;width:38px;padding:0;border:0}
+.compare .motion-button:hover{background:#fff}
+@media(max-width:430px){.compare{gap:12px;font-size:13px}}
+@media screen and (max-aspect-ratio:1/1){
+  :where(html:not(.export)) .scene{width:min(100%,calc((100svh - 56px - env(safe-area-inset-bottom)) * .5628));aspect-ratio:941/1672;margin-bottom:calc(56px + env(safe-area-inset-bottom));touch-action:pinch-zoom}
+  :where(html:not(.export)) .linen{width:177.683%;height:56.28%;left:100%;transform-origin:top left;transform:rotate(90deg)}
+  :where(html:not(.export)) .leaf,:where(html:not(.export)) .turn{left:13.89%;width:73.46%;height:44.02%}
+  :where(html:not(.export)) .left,:where(html:not(.export)) .turn.reverse{top:5.98%;right:auto;left:13.89%}
+  :where(html:not(.export)) .right,:where(html:not(.export)) .turn{top:50%}
+  :where(html:not(.export)) .turn{transform-origin:center top}
+  :where(html:not(.export)) .turn.reverse{transform-origin:center bottom}
+  :where(html:not(.export)) .turn .leaf:last-child{transform:rotateX(180deg)}
+  :where(html:not(.export)) .turn .leaf .grain{left:117.22%;transform-origin:top left;transform:rotate(90deg)}
+  :where(html:not(.export)) .turn .left .grain{top:-13.585%}
+  :where(html:not(.export)) .turn .right .grain{top:-113.585%}
+  :where(html:not(.export)) .turn .leaf:after{background:linear-gradient(to bottom,#5f462933,transparent 15%,#fff1 63%,#42250122)}
+  :where(html:not(.export)) .turn .left:after{transform:scaleY(-1)}
+  :where(html:not(.export)) .picture{top:15%;width:89%;left:5.5%}
+  :where(html:not(.export)) .tall .picture{top:5%;height:77%;width:auto;left:50%}
+  :where(html:not(.export)) .wide .picture{top:21%;width:92%;left:4%}
+  :where(html:not(.export)) .credit{left:5.5%;width:89%;top:86.5%;font-size:3.2cqw;gap:1.9cqw;letter-spacing:.13em}
+  :where(html:not(.export)) .right .credit{font-size:2.75cqw;gap:1.9cqw}
+  :where(html:not(.export)) .tall .credit{width:76%;left:12%;top:89%}
+  :where(html:not(.export)) .wide .credit{width:92%;left:4%;top:78%}
+  :where(html:not(.export)) .number{font-size:3.65cqw}
+  :where(html:not(.export)) .rule{width:4.2cqw}
+  :where(html:not(.export)) .chips{width:16cqw}
+  :where(html:not(.export)) .motion-button{width:clamp(28px,7.3cqw,42px)}
+  :where(html:not(.export)) .controls{bottom:-52px;gap:14px}
+  :where(html:not(.export)) .to-lake{right:4%;bottom:-52px;height:44px;gap:4px;font-size:12px;letter-spacing:.04em}
+  :where(html:not(.export)) .controls{gap:4px}
+  :where(html:not(.export)) .controls button{width:44px}
+  :where(html:not(.export)) .edge{left:14%;width:72%;height:7.8%}
+  :where(html:not(.export)) .prev{top:1.5%;cursor:n-resize}
+  :where(html:not(.export)) .next{top:auto;bottom:1.5%;cursor:s-resize}
+}
+@page{size:2000px 1120px;margin:0}
+@container (max-width:300px){.to-lake{font-size:0!important;right:5%!important}.to-lake svg{width:21px;height:21px}}
+.export body{display:block;min-height:0;background:#fff}
+.export .scene{width:100%;max-width:none;aspect-ratio:2000/1120;margin:0;overflow:hidden;break-inside:avoid}
+.export .linen{object-fit:fill}
+.export .controls,.export .edge{display:none}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .scene+.scene{break-before:page}
+  .controls,.edge,.motion-button,.motion-host,.to-lake,dialog{display:none!important}
+}
+</style>
+</head>
+<body>
+<main id="pages" aria-label="新疆，照片与画"></main>
+<dialog id="detail" aria-label="放大对照">
+  <button class="close" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></svg></button>
+  <button id="show" aria-label="切换原照与改绘"><img id="art" alt=""><img id="photo" alt=""></button>
+  <div class="compare"><span id="kind" aria-live="polite"></span><button id="hold"></button></div>
+</dialog>
+<script src="lake.js"></script>
+<script>
+const assets = { paper:'media/linen.webp', paint:'media/swatches.webp' };
+const views = [
+  {"name":"山下亮灯了","method":"粉彩水粉","left":"media/town.webp","right":"media/town-art.webp","alt":"暮色中的雪山下，一串暖黄的灯火弯弯曲曲穿过小城","palette":1,"shape":"tall"},
+  {"name":"让羊群先过","method":"油画棒","left":"media/sheep.webp","right":"media/sheep-art.webp","alt":"羊群在白茫茫的雪地上走过","palette":0},
+  {"name":"扑通，一个接一个","method":"手绘插画","left":"media/four.webp","right":"media/four-art.webp","alt":"木屋亮着灯，四个朋友在雪地里排开，第一位举起了手","palette":1,"shape":"wide"},
+  {"name":"雪人举起了手","method":"油彩画","left":"media/snowman.webp","right":"media/snowman-art.webp","alt":"飘雪中，一个小雪人高高举着树枝做的手","palette":1,"shape":"tall"},
+  {"name":"阳光先到山顶","method":"木刻版画","left":"media/peak.webp","right":"media/peak-art.webp","alt":"木屋屋顶积着雪，远处山尖被阳光染成粉金色","palette":0,"shape":"tall"},
+  {"name":"公路尽头的光","method":"水粉画","left":"media/road.webp","right":"media/road-paint.webp","alt":"雪地公路向远山延伸，低低的太阳照亮路边的黄色小屋","palette":1},
+  {"name":"湖边的两个人","method":"套色版画","left":"media/lake.webp","right":"media/lake-print.webp","alt":"雪山之间的蓝色湖面，栈道边两个人相向而立","palette":0},
+  {"name":"在赛里木湖击个掌","method":"版画动画","left":"media/jeep.webp","right":"media/sayram-background.webp","alt":"红色越野车停在蓝色湖岸，四个人在雪山前两两击掌","palette":0,"shape":"wide","motion":"jeep","clip":"sayram.mp4","time":11.65}
+];
+const pages = document.querySelector('#pages'), detail = document.querySelector('#detail');
+const mode = new URL(location.href).searchParams.get('print');
+const portrait = matchMedia('screen and (max-aspect-ratio:1/1)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const number = n=>String(n).padStart(2,'0');
+const tag = (name,cls,parent)=>{
+  const el=document.createElement(name);
+  el.className=cls;
+  parent.append(el);
+  return el;
+};
+function picture(target,cls,src,alt=''){
+  const img=tag('img',cls,target);
+  img.alt=alt;
+  img.src=src;
+  img.draggable=false;
+  return img;
+}
+const hashIndex=()=>Math.max(0,Math.min(views.length-1,(/^#[1-8]$/.test(location.hash)?Number(location.hash.slice(1)):1)-1));
+let active=hashIndex(), busy=false, ignoreUntil=0, start=null, book, controls, edges, buttons, shortcut;
+let releaseMotion=null, preload=[];
+function leaf(parent,n,side,moving=false){
+  const item=views[n], original=side==='left', label=original?'原照':item.method+'改绘';
+  const page=tag('div','leaf '+side+(item.palette===1?' second':''),parent);
+  if(item.shape) page.classList.add(item.shape);
+  if(moving) picture(page,'grain',assets.paper);
+  const pane=tag('div','picture',page);
+  let target=pane;
+  if(!moving&&!mode){
+    target=tag('button','zoom',pane);
+    target.setAttribute('aria-label','放大'+item.name+'的'+label);
+    target.title='点击放大，对照原照与改绘';
+    target.onclick=()=>{if(!busy) expand(n,original)};
+  }
+  picture(target,'plate',item[side],label+'，'+item.alt);
+  if(!original&&item.motion){
+    const still=tag('canvas','cast',pane);
+    still.setAttribute('aria-hidden','true');
+    still.width=1672;still.height=941;
+    drawLake(still.getContext('2d'),item.time);
+  }
+  const caption=tag('div','credit',page);
+  if(original){
+    tag('span','number',caption).textContent=number(n+1);
+    tag('span','rule',caption);
+    tag('span','title',caption).textContent=item.name;
+  }else{
+    picture(tag('span','chips',caption),'',assets.paint);
+    tag('span','rule',caption);
+    tag('span','medium',caption).textContent=item.method;
+  }
+  return page;
+}
+function scene(n){
+  const s=tag('section','scene',pages);
+  s.setAttribute('aria-label',views[n].name);
+  picture(s,'linen',assets.paper);
+  leaf(s,n,'left');
+  leaf(s,n,'right');
+  return s;
+}
+function mountMotion(item){
+  if(!item.motion||typeof window.attachMotion!=='function')return;
+  const pane=book.querySelector('.right .picture');
+  const host=tag('div','motion-host',pane);
+  host.setAttribute('aria-hidden','true');
+  const button=tag('button','motion-button',pane);
+  button.innerHTML='<svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z"/></svg>'+
+    '<svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>'+
+    '<svg class="replay" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></svg>';
+  button.setState=state=>{
+    const label={paused:'播放动画',playing:'暂停动画',ended:'重新播放'}[state];
+    if(!label)return;
+    button.dataset.state=state;
+    button.title=label;
+    button.setAttribute('aria-label',label);
+  };
+  button.setState('paused');
+  let cleanup;
+  releaseMotion=()=>{
+    try{if(typeof cleanup==='function')cleanup()}catch(error){console.warn(error)}
+    host.remove();
+    button.remove();
+    releaseMotion=null;
+  };
+  try{cleanup=window.attachMotion(host,button,item)}
+  catch(error){releaseMotion();console.warn(error)}
+}
+function update(){
+  shortcut.hidden=active===views.length-1;
+  controls.querySelector('output').textContent=number(active+1)+' / '+number(views.length);
+  book.setAttribute('aria-label',views[active].name);
+  edges.forEach((e,i)=>{e.hidden=buttons[i].disabled=(i?active===views.length-1:active===0)});
+  mountMotion(views[active]);
+  preload=[];
+  for(const item of [views[active-1],views[active+1]]){
+    if(!item)continue;
+    for(const src of [item.left,item.right]){
+      const img=new Image();
+      img.src=src;
+      preload.push(img);
+    }
+  }
+}
+async function go(n){
+  if(busy||n===active||n<0||n>=views.length||detail.open)return;
+  busy=true;
+  const ready=[views[n].left,views[n].right].map(src=>{const pic=new Image();pic.src=src;return pic.decode().catch(()=>{})});
+  await Promise.race([Promise.all(ready),new Promise(resolve=>setTimeout(resolve,1200))]);
+  if(releaseMotion)releaseMotion();
+  const reverse=n<active, from=reverse?'left':'right', to=reverse?'right':'left';
+  const oldFront=book.querySelector('.'+from),oldBack=book.querySelector('.'+to);
+  const sheet=tag('div','turn'+(reverse?' reverse':''),book);
+  sheet.setAttribute('aria-hidden','true');
+  leaf(sheet,active,from,true);
+  leaf(sheet,n,to,true);
+  oldFront.replaceWith(leaf(book,n,from));
+  if(!reduced.matches&&sheet.animate){
+    const axis=portrait.matches?'X':'Y', dir=(reverse?1:-1)*(portrait.matches?-1:1);
+    const stop=()=>animation.finish();
+    const frame=(deg,shade,offset)=>({transform:'rotate'+axis+'('+dir*deg+'deg)','--shade':String(shade),offset});
+    const animation=sheet.animate([
+      frame(0,0,0),frame(75,1,.45),frame(120,.62,.62),frame(180,0,1)
+    ],{duration:870,easing:'cubic-bezier(.34,.07,.23,1)',fill:'both'});
+    portrait.addEventListener('change',stop);
+    await animation.finished.catch(()=>{});
+    portrait.removeEventListener('change',stop);
+  }
+  oldBack.replaceWith(leaf(book,n,to));
+  sheet.remove();
+  active=n;
+  if(location.protocol!=='file:')history.replaceState(null,'','#'+(active+1));
+  busy=false;
+  update();
+}
+const photo=document.querySelector('#photo'),art=document.querySelector('#art');
+const kind=document.querySelector('#kind'),hold=document.querySelector('#hold'),show=document.querySelector('#show');
+let mainPhoto=false,pressed=false;
+function refresh(){
+  const showPhoto=mainPhoto!==pressed;
+  photo.hidden=!showPhoto;
+  art.hidden=showPhoto;
+  const cast=show.querySelector('.cast');
+  if(cast)cast.hidden=showPhoto;
+  kind.textContent=showPhoto?'原照':views[active].method;
+  hold.textContent=mainPhoto?'按住看改绘':'按住看原照';
+  if(detail.open)detail.dispatchEvent(new Event('compare'));
+}
+function expand(n,original){
+  mainPhoto=original;
+  pressed=false;
+  const plate=book.querySelector(original?'.left .plate':'.right .plate');
+  show.style.setProperty('--ratio',plate.naturalHeight?plate.naturalWidth/plate.naturalHeight:4/3);
+  photo.src=views[n].left;
+  art.src=views[n].right;
+  photo.alt=views[n].alt+'，原照';
+  art.alt=views[n].alt+'，'+views[n].method;
+  detail.showModal();
+  refresh();
+}
+function toggle(){mainPhoto=!mainPhoto;refresh()}
+function release(){pressed=false;refresh()}
+show.onclick=toggle;
+document.querySelector('.close').onclick=()=>detail.close();
+detail.onclick=e=>{if(e.target===detail)detail.close()};
+hold.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  hold.setPointerCapture(e.pointerId);
+  pressed=true;
+  refresh();
+};
+hold.onlostpointercapture=hold.onpointercancel=hold.onpointerup=hold.onblur=release;
+hold.onkeydown=e=>{
+  if(e.key!==' '&&e.key!=='Enter')return;
+  e.preventDefault();
+  pressed=true;
+  refresh();
+};
+hold.onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}};
+hold.onclick=e=>{if(e.detail===0)toggle()};
+hold.oncontextmenu=e=>e.preventDefault();
+if(mode){
+  document.documentElement.classList.add('export');
+  if(mode==='all')views.forEach((_,i)=>scene(i));
+  else scene(views[Number(mode)-1]?Number(mode)-1:0);
+}else{
+  book=scene(active);
+  shortcut=tag('button','to-lake',book);
+  shortcut.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 7.7L17 12 10 16.3Z" fill="currentColor"/></svg>湖边短片';
+  shortcut.onclick=()=>go(views.length-1);
+  window.addEventListener('hashchange',()=>go(hashIndex()));
+  edges=[-1,1].map(step=>{
+    const edge=tag('button','edge '+(step===1?'next':'prev'),book);
+    edge.setAttribute('aria-label',step===1?'向后翻页':'向前翻页');
+    edge.tabIndex=-1;
+    edge.onclick=()=>go(active+step);
+    return edge;
+  });
+  controls=tag('nav','controls',book);
+  controls.setAttribute('aria-label','翻阅画册');
+  buttons=[-1,1].map(step=>{
+    if(step===1)tag('output','',controls).setAttribute('aria-live','polite');
+    const button=tag('button','',controls);
+    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>';
+    if(step===-1)button.style.transform='rotate(180deg)';
+    button.setAttribute('aria-label',step===1?'下一幅':'上一幅');
+    button.onclick=()=>go(active+step);
+    return button;
+  });
+  update();
+  book.addEventListener('click',e=>{
+    if(e.detail&&performance.now()<ignoreUntil){e.preventDefault();e.stopImmediatePropagation()}
+  },true);
+  book.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  book.addEventListener('touchcancel',()=>{start=null},{passive:true});
+  book.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    const distance=Math.abs(dx)>1.4*Math.abs(dy)?dx:portrait.matches&&Math.abs(dy)>1.4*Math.abs(dx)?dy:0;
+    if(Math.abs(distance)>38){
+      ignoreUntil=performance.now()+460;
+      go(active+(distance<0?1:-1));
+    }
+  },{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&!(portrait.matches&&['ArrowUp','ArrowDown'].includes(e.key)))return;
+    e.preventDefault();
+    if(detail.open){toggle();return}
+    go(active+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1));
+  });
+}
+</script>
+</body>
+</html>
