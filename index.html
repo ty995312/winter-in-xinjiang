@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>北疆冬日画册 · 照片与画</title>
-<meta name="description" content="从舷窗下的雪山到赛里木湖边的击掌。翻开十三组照片与画，重走这段北疆冬日旅程。">
+<meta name="description" content="“今年最想完成的一件事是什么？”“去新疆。”2026 年 12 月 5 日至 12 日，十三组照片与画，记下北疆的冬天。">
 <meta name="theme-color" content="#e6dccf">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
@@ -43,6 +43,41 @@ button:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
 .tall .credit{left:22.5%;width:55%;top:90.2%}
 .wide .picture{width:90%;left:5%;top:19.4%;aspect-ratio:16/9}
 .wide .credit{left:5%;width:90%;top:81.2%}
+/* The opening is sized to the individual leaf, including when it turns. */
+.intro{container-type:inline-size;font-family:"Kaiti SC",STKaiti,KaiTi,"Songti SC",SimSun,serif;-webkit-text-size-adjust:100%}
+.exchange{position:absolute;display:flex;align-items:center;gap:1.5cqw;width:91%;left:4.5%;transform:translateY(-50%)}
+.question{top:31%;flex-direction:row-reverse}
+.reply{top:68%}
+.exchange img{width:38%;flex:none}
+.reply img{mask-image:linear-gradient(black 83%,transparent 99%)}
+.exchange p{position:relative;white-space:nowrap;padding:.66em 1.04em;border-radius:1em .9em 1.1em .8em;
+  font-size:4.85cqw;line-height:1.57;letter-spacing:.055em;background:var(--tint);color:var(--ink)}
+.question p{--ink:#294963;--tint:#d3e3ed;transform:translateY(-10%)}
+.reply p{--ink:#754022;--tint:#f8d8b9;font-size:6.5cqw;letter-spacing:.16em;padding:.46em .8em .46em .96em;transform:translateY(-27%)}
+.exchange p::after{content:"";position:absolute;top:47%;width:2.5cqw;height:3.6cqw;background:var(--tint)}
+.question p::after{left:calc(100% - 1px);clip-path:polygon(0 0,100% 47%,0 100%)}
+.reply p::after{right:calc(100% - 1px);clip-path:polygon(100% 0,0 52%,100% 100%)}
+.flight{position:absolute;width:39%;left:52%;top:70%;color:#ad7144;overflow:visible}
+.wish-open{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7cqw;width:100%;height:100%;touch-action:inherit}
+.wish-open:focus-visible{outline-offset:-3cqw}
+.postcard{width:81%;position:relative;transform:rotate(-2.2deg);background:#fff8e9;padding:1cqw;box-shadow:0 .25cqw .65cqw #693c192b,.6cqw 1.4cqw 2.4cqw -.35cqw #60402436}
+.postcard img{width:100%;height:auto;aspect-ratio:1.5}
+.postcard::before{content:"";position:absolute;left:31%;top:-3.3%;width:36%;height:9%;transform:rotate(3deg);
+  background:repeating-linear-gradient(103deg,#fff2 0 .1cqw,transparent .1cqw .5cqw),#e7ca94a1;
+  clip-path:polygon(0 0,100% 0,99% 19%,100% 34%,99% 47%,100% 60%,99% 80%,100% 100%,0 100%,1% 75%,0 54%,1% 35%)}
+.inscription{display:grid;justify-items:center;gap:2.5cqw;position:relative}
+.wish-line{font-size:4.9cqw;letter-spacing:.07em;line-height:1.4;position:relative;padding-left:7.4cqw;white-space:nowrap}
+.tick{width:6.7cqw;height:6.7cqw;position:absolute;left:-.7cqw;top:-.2cqw;color:#b35434}
+.wish-dates{font:italic 3.6cqw/1.4 Baskerville,"Times New Roman",serif;letter-spacing:.105em;color:#795437;display:flex;align-items:center;gap:2.7cqw}
+.wish-dates i{width:7cqw;height:1px;background:currentColor;opacity:.8}
+@container (max-width:400px){
+  .intro .wish-dates{font-size:4.5cqw}
+  .intro .wish-line{font-size:5.15cqw}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .scene>.intro .postcard{transition:transform .35s}
+  .scene>.intro .wish-open:hover .postcard{transform:translateY(-.7cqw) rotate(-1.2deg)}
+}
 @property --shade{syntax:"<number>";inherits:true;initial-value:0}
 .turn{position:absolute;top:12.65%;left:50%;width:44.02%;height:73.46%;transform-origin:left center;transform-style:preserve-3d;pointer-events:none;z-index:3}
 .turn.reverse{transform-origin:right center;left:5.98%}
@@ -60,8 +95,9 @@ button:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
 .controls button,.close{display:grid;place-items:center;width:clamp(36px,3.1cqw,58px);aspect-ratio:1;border-radius:50%;transition:background-color .2s}
 .controls button:hover:enabled{background:#fff9eb9e}
 .controls button:disabled{cursor:default;opacity:.29}
-.controls svg,.close svg{width:45%;fill:none;stroke:currentColor;stroke-width:1.5}
+.controls svg,.close svg{width:45%;fill:none;stroke:currentColor;stroke-width:1.5;pointer-events:none}
 .controls output{white-space:nowrap;font:italic clamp(14px,1.18cqw,23px)/1 Baskerville,"Times New Roman",serif;letter-spacing:.1em}
+.controls output.front{font:normal clamp(15px,1.28cqw,24px)/1 STKaiti,KaiTi,"Songti SC",serif;min-width:3.6em;text-align:center}
 @media screen and (min-aspect-ratio:1/1) and (max-height:480px){.controls{bottom:0}.controls button{width:32px}}
 dialog{padding:0;border:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:#101a27f7;color:#f6f0e8;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:env(safe-area-inset-bottom)}
@@ -116,6 +152,35 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
 </head>
 <body>
 <main id="pages" aria-label="新疆，照片与画"></main>
+<template id="wish-left">
+  <div class="exchange question">
+    <img src="media/wish-boy.webp" draggable="false" alt="我问">
+    <p>今年最想完成的<br>一件事是什么？</p>
+  </div>
+  <div class="exchange reply">
+    <img src="media/wish-girl.webp" draggable="false" alt="她说">
+    <p>去新疆</p>
+  </div>
+  <svg class="flight" aria-hidden="true" viewBox="0 0 220 90" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-dasharray="4 5" stroke-width="1.35" d="M4 45C13 87 113 83 106 51C102 32 70 49 89 62C110 76 147 59 170 32"/>
+    <g transform="translate(168 4) rotate(-7 22 15)" stroke-width="1.7">
+      <path d="M0 10 44 0 26 35 16 21Z" fill="#fff9e9"/><path d="m16 21 28-21-23 25-5 9Z" fill="#e6bf8b"/>
+    </g>
+  </svg>
+</template>
+<template id="wish-right">
+  <button class="wish-open" aria-label="完成了今年最想做的一件事，2026 年 12 月 5 日至 12 日。翻到第一幅照片">
+    <span class="postcard"><img src="media/wish-art.webp" draggable="false" alt="第一问的水彩插画，花丛间的小路通向新疆雪山"></span>
+    <span class="inscription">
+      <span class="wish-line">
+        <svg class="tick" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="1.9" d="M29 10Q16 9 6 11L5 41Q20 39 36 40L37 26"/>
+          <path stroke-width="3.4" d="M13 23Q18 26 21 32Q32 15 46 4"/>
+        </svg>完成了今年最想做的一件事</span>
+      <span class="wish-dates"><time datetime="2026-12-05">2026.12.05</time><i></i><time datetime="2026-12-12">12.12</time></span>
+    </span>
+  </button>
+</template>
 <dialog id="detail" aria-label="放大对照">
   <button class="close" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></svg></button>
   <button id="show" aria-label="切换原照与改绘"><img id="art" alt=""><img id="photo" alt=""></button>
@@ -156,21 +221,34 @@ function picture(target,cls,src,alt=''){
   img.draggable=false;
   return img;
 }
-// The original shared #8 URL pointed to the high five by the lake.
+// Keep the preface outside the numbering of the thirteen photo pairs.
+const intro=-1;
+const introTemplates=['left','right'].map(side=>document.getElementById('wish-'+side).content);
+const introSources=introTemplates.flatMap(part=>Array.from(part.querySelectorAll('img'),img=>img.getAttribute('src')));
+const sources=n=>n===intro?introSources:[views[n].left,views[n].right];
+const spreadName=n=>n===intro?'序 · 去新疆':views[n].name;
 function hashIndex(){
   const key=location.hash.slice(1);
+  // The first shared #8 URL pointed to the high five by the lake.
   if(key==='8'||key==='sayram')return views.length-1;
   if(key==='snowman')return 7;
   const n=Number(key);
-  return Number.isInteger(n)&&n>=1&&n<=views.length?n-1:0;
+  return Number.isInteger(n)&&n>=1&&n<=views.length?n-1:intro;
 }
 let active=hashIndex(), busy=false, ignoreUntil=0, start=null, book, controls, edges, buttons;
 let preload=[];
 function leaf(parent,n,side,moving=false){
-  const item=views[n], original=side==='left', label=original?'原照':item.method+'改绘';
-  const page=tag('div','leaf '+side+(item.palette===1?' second':''),parent);
-  if(item.shape) page.classList.add(item.shape);
+  const page=tag('div','leaf '+side,parent);
   if(moving) picture(page,'grain',assets.paper);
+  if(n===intro){
+    page.classList.add('intro');
+    page.append(introTemplates[side==='left'?0:1].cloneNode(true));
+    if(side==='right'&&!moving&&!mode)page.querySelector('.wish-open').onclick=()=>go(0);
+    return page;
+  }
+  const item=views[n], original=side==='left', label=original?'原照':item.method+'改绘';
+  if(item.palette===1) page.classList.add('second');
+  if(item.shape) page.classList.add(item.shape);
   const pane=tag('div','picture',page);
   let target=pane;
   if(!moving&&!mode){
@@ -194,20 +272,22 @@ function leaf(parent,n,side,moving=false){
 }
 function scene(n){
   const s=tag('section','scene',pages);
-  s.setAttribute('aria-label',views[n].name);
+  s.setAttribute('aria-label',spreadName(n));
   picture(s,'linen',assets.paper);
   leaf(s,n,'left');
   leaf(s,n,'right');
   return s;
 }
 function update(){
-  controls.querySelector('output').textContent=number(active+1)+' / '+number(views.length);
-  book.setAttribute('aria-label',views[active].name);
-  edges.forEach((e,i)=>{e.hidden=buttons[i].disabled=(i?active===views.length-1:active===0)});
+  const position=controls.querySelector('output');
+  position.classList.toggle('front',active===intro);
+  position.textContent=active===intro?'序':number(active+1)+' / '+number(views.length);
+  book.setAttribute('aria-label',spreadName(active));
+  edges.forEach((e,i)=>{e.hidden=buttons[i].disabled=(i?active===views.length-1:active===intro)});
   preload=[];
-  for(const item of [views[active-1],views[active+1]]){
-    if(!item)continue;
-    for(const src of [item.left,item.right]){
+  for(const n of [active-1,active+1]){
+    if(n<intro||n>=views.length)continue;
+    for(const src of sources(n)){
       const img=new Image();
       img.src=src;
       preload.push(img);
@@ -215,9 +295,9 @@ function update(){
   }
 }
 async function go(n){
-  if(busy||n===active||n<0||n>=views.length||detail.open)return;
+  if(busy||n===active||n<intro||n>=views.length||detail.open)return;
   busy=true;
-  const ready=[views[n].left,views[n].right].map(src=>{const pic=new Image();pic.src=src;return pic.decode().catch(()=>{})});
+  const ready=sources(n).map(src=>{const pic=new Image();pic.src=src;return pic.decode().catch(()=>{})});
   await Promise.race([Promise.all(ready),new Promise(resolve=>setTimeout(resolve,1200))]);
   const reverse=n<active, from=reverse?'left':'right', to=reverse?'right':'left';
   const oldFront=book.querySelector('.'+from),oldBack=book.querySelector('.'+to);
@@ -240,7 +320,7 @@ async function go(n){
   oldBack.replaceWith(leaf(book,n,to));
   sheet.remove();
   active=n;
-  if(location.protocol!=='file:')history.replaceState(null,'',active===7?'#snowman':'#'+(active+1));
+  if(location.protocol!=='file:')history.replaceState(null,'',active===intro?'#intro':active===7?'#snowman':'#'+(active+1));
   busy=false;
   update();
 }
@@ -289,8 +369,10 @@ hold.onclick=e=>{if(e.detail===0)toggle()};
 hold.oncontextmenu=e=>e.preventDefault();
 if(mode){
   document.documentElement.classList.add('export');
-  if(mode==='all')views.forEach((_,i)=>scene(i));
-  else scene(views[Number(mode)-1]?Number(mode)-1:0);
+  if(mode==='all'){
+    scene(intro);
+    views.forEach((_,i)=>scene(i));
+  }else scene(views[Number(mode)-1]?Number(mode)-1:intro);
 }else{
   book=scene(active);
   window.addEventListener('hashchange',()=>go(hashIndex()));
@@ -322,12 +404,19 @@ if(mode){
     if(!start)return;
     const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
     start=null;
+    // Immediately after a turn, a tap can end without a synthesized click.
+    const tappedButton=e.target.closest('button');
+    if(tappedButton&&e.cancelable&&Math.hypot(dx,dy)<10){
+      e.preventDefault();
+      tappedButton.click();
+      return;
+    }
     const distance=Math.abs(dx)>1.4*Math.abs(dy)?dx:portrait.matches&&Math.abs(dy)>1.4*Math.abs(dx)?dy:0;
     if(Math.abs(distance)>38){
       ignoreUntil=performance.now()+460;
       go(active+(distance<0?1:-1));
     }
-  },{passive:true});
+  },{passive:false});
   document.addEventListener('keydown',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&!(portrait.matches&&['ArrowUp','ArrowDown'].includes(e.key)))return;
