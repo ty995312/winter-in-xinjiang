@@ -8,7 +8,7 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const chosen=Array(count).fill(0)
 let at=requested(), busy=false, lastFocus, gesture, suppress=false, mode=''
 // Paintings keep their own positions in the sheets even when a new story
-// is inserted between existing dates. The last exchange has two viewpoints.
+// is inserted between existing dates. Some exchanges have two viewpoints.
 const artIndex=i=>{
  const m=memories[i]
  return m.alternateArt!=null && chosen[i]===photos[i].length-1?m.alternateArt:m.art
@@ -37,6 +37,7 @@ function mount(i,side){
    '<div class="picture '+(tabs?'multiple':'')+'"><button class="print" data-photo aria-label="放大照片，'+m.alt[k]+'"><img src="'+p.src+'" alt="'+m.alt[k]+'" width="'+p.w+'" height="'+p.h+'" draggable="false">'+svg('zoom')+'</button></div>'+
    tabs+'<div class="folio">'+pad(i*2+1)+'</div>'
   page.style.setProperty('--ratio',p.w/p.h)
+  if(Math.max(p.w,p.h)<600)page.querySelector('.print').style.maxWidth=p.w+'px'
  }
  return page
 }
