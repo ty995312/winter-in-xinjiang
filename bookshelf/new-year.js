@@ -10,6 +10,29 @@
  let target, tickJob, pressJob, lidJob, press, pull
  let now=Date.now, serverTime=null, confirmed=false, pending=null, lastCheck=0
  const status=$('timeStatus'), retry=$('retryTime')
+ // A keepsake mark only. Even returning readers must pass the normal time check.
+ const readMark='memory-shelf.letter.2027.blank'
+ let previouslyRead=false
+ try{previouslyRead=localStorage.getItem(readMark)==='yes'}catch{}
+ function markRead(){
+   previouslyRead=true
+   button.classList.add('unwrapped')
+   button.querySelector('.tag').textContent='重读新年信'
+   button.setAttribute('aria-label','重读新年信')
+ }
+ if(previouslyRead)markRead()
+ const again=document.createElement('button')
+ again.id='reopen'
+ again.textContent='再拆一次'
+ modal.append(again)
+ again.onclick=()=>{
+   if(!allowed()||state()!=='read')return
+   modal.getAnimations({subtree:true}).forEach(a=>a.cancel())
+   stationery.hidden=true
+   modal.classList.remove('unsealed')
+   set('ready','长按火漆')
+   wax.focus({preventScroll:true,focusVisible:false})
+ }
   // Local file previews use the device clock. Hosted pages only use the
  // same-origin HTTP Date and elapsed monotonic time between checks.
  if(location.protocol!=='file:'){
@@ -75,6 +98,12 @@
    if(!modal.open||state()!=='locked')return
    const ms=target-now()
    if(allowed()){
+     if(previouslyRead){
+       set('read')
+       stationery.hidden=false
+       play(stationery,[{opacity:0},{opacity:1}],400)
+       return
+     }
      set('ready','长按火漆')
      wax.focus({preventScroll:true,focusVisible:false})
      play(hint,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],540)
@@ -142,6 +171,8 @@
  }
  function read(){
    if(state()!=='pull'||!allowed())return
+   markRead()
+   try{localStorage.setItem(readMark,'yes')}catch{}
    const r=note.getBoundingClientRect()
    set('read')
    stationery.hidden=false

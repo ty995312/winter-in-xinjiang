@@ -10,10 +10,10 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" href="bindings.webp">
   <link rel="preload" as="image" href="shelfart.webp">
-  <link rel="stylesheet" href="shelf.css?v=07f4c710b9">
-  <link rel="stylesheet" href="new-year.css?v=ddd2108b3c">
-  <script defer src="shelf.js?v=6b44567a70"></script>
-  <script defer src="new-year.js?v=394f88f532"></script>
+  <link rel="stylesheet" href="shelf.css?v=1224b">
+  <link rel="stylesheet" href="new-year.css?v=1224b">
+  <script defer src="shelf.js?v=1224b"></script>
+  <script defer src="new-year.js?v=1224b"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -26,6 +26,24 @@
 </svg>
 <main id="room" data-mode="shelf">
   <div class="sun" aria-hidden="true"></div>
+  <button id="light" aria-label="切换书架灯光" hidden>
+    <svg viewBox="0 0 88 78" aria-hidden="true">
+      <defs>
+        <linearGradient id="brass"><stop stop-color="#805321"/><stop offset=".45" stop-color="#ffe198"/><stop offset="1" stop-color="#895321"/></linearGradient>
+        <linearGradient id="shadeCloth"><stop stop-color="#224039"/><stop offset=".32" stop-color="#518070"/><stop offset="1" stop-color="#153f37"/></linearGradient>
+      </defs>
+      <g stroke="#78441e" stroke-linejoin="round">
+        <path d="M34 18V7Q44-3 54 7V18" fill="url(#brass)"/>
+        <path d="M7 51 25 15Q44 7 63 15L81 51Z" fill="url(#shadeCloth)"/>
+        <path d="M23 20Q44 12 65 20M11 44Q44 34 77 44M34 17 25 42M54 17 63 42" fill="none" stroke="#e9c882" stroke-width="1.35"/>
+        <ellipse cx="44" cy="51" rx="37" ry="8.2" fill="url(#brass)"/>
+        <ellipse cx="44" cy="51" rx="32" ry="5.6" fill="#6d4526"/>
+        <circle cx="44" cy="54" r="10" fill="#ffeea6" class="bulb"/>
+        <path d="M69 55v15" stroke="#b89153" stroke-width="2"/><circle cx="69" cy="71" r="3.7" fill="url(#brass)"/>
+        <path d="M44 21Q45 28 51 29Q45 30 44 37Q43 30 37 29Q43 28 44 21" fill="#ffdf88" stroke="none"/>
+      </g>
+    </svg>
+  </button>
   <header><h1><svg viewBox="0 0 52 38" aria-hidden="true"><use href="#leaf"/></svg>我们的书架<svg viewBox="0 0 52 38" aria-hidden="true"><use href="#leaf"/></svg></h1></header>
 
   <nav id="rack" aria-label="选择一本书" aria-describedby="hint">
@@ -35,13 +53,13 @@
     <a id="winter" class="slot" href="../" aria-label="北疆冬日" aria-haspopup="dialog">
       <span class="jacket"><img src="../media/peak-art.webp" draggable="false" alt=""><b>北疆冬日</b><small lang="en">Xinjiang</small></span>
     </a>
-    <a id="story" class="slot" href="https://ty995312.github.io/memory-storybook/" aria-label="回忆故事本" aria-haspopup="dialog">
+    <a id="story" class="slot" href="story/" aria-label="回忆故事本" aria-haspopup="dialog">
       <span class="jacket"><img src="storycover.webp" draggable="false" alt=""><b>回忆故事本</b><small>一场用问题写成的故事</small></span>
     </a>
-    <a id="popup" class="slot" href="https://ty995312.github.io/paper-memory-book/" aria-label="纸上奇遇" aria-haspopup="dialog">
+    <a id="popup" class="slot" href="popup/" aria-label="纸上奇遇" aria-haspopup="dialog">
       <span class="jacket"><img src="popupcover.webp" draggable="false" alt=""><b>纸上奇遇</b><small>立体绘本</small></span>
     </a>
-    <button class="companion" id="girl" aria-label="让纸飞机随机选一本书" data-tip="随手挑一本" hidden>
+    <button class="companion" id="girl" aria-label="让纸飞机挑一页回忆" data-tip="随手翻一页" hidden>
       <span class="figure"></span>
       <svg class="glint" viewBox="-12 -15 24 30" aria-hidden="true"><use href="#star"/></svg>
     </button>
@@ -49,9 +67,14 @@
       <span class="figure"></span>
       <svg class="glint" viewBox="-12 -15 24 30" aria-hidden="true"><use href="#star"/></svg>
     </button>
+    <button id="bookmark" hidden aria-label="从红书签接着读" aria-controls="peek" aria-expanded="false"></button>
   </nav>
+  <button id="peek" hidden>
+    <img id="mini" alt=""><span><strong id="miniTitle"></strong><small id="miniPage"></small></span>
+    <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+  </button>
 
-  <p id="hint"><svg viewBox="0 0 26 28" class="line" aria-hidden="true"><path d="M6.5 8a5.5 5.5 0 1 1 11 0M12 25c-3-1-4-4-8-8-1.5-1.7.7-3.5 2.2-2.7L10 17V7.5c0-2.8 3.7-2.8 3.7 0v5.4c.7-1.6 3-1.6 3.5.2 1-1.4 2.7-1 3.2.6 1.7-.9 3 .4 2.9 2.4-.1 4-1 7.4-2.6 8.9Z"/></svg>轻点书脊，或向下抽出一本书</p>
+  <p id="hint"><svg viewBox="0 0 26 28" class="line" aria-hidden="true"><path d="M6.5 8a5.5 5.5 0 1 1 11 0M12 25c-3-1-4-4-8-8-1.5-1.7.7-3.5 2.2-2.7L10 17V7.5c0-2.8 3.7-2.8 3.7 0v5.4c.7-1.6 3-1.6 3.5.2 1-1.4 2.7-1 3.2.6 1.7-.9 3 .4 2.9 2.4-.1 4-1 7.4-2.6 8.9Z"/></svg><span id="hintText">轻点书脊，或向下抽出一本书</span></p>
   <p class="sr" id="announce" role="status"></p>
 
   <svg id="flight" aria-hidden="true" hidden>
@@ -68,10 +91,12 @@
       <a id="openCover" class="surface" aria-label="翻开这本书"></a>
       <button id="previous" class="browse" aria-label="上一本"><svg viewBox="0 0 24 24" class="line" aria-hidden="true"><use href="#arrow"/></svg></button>
       <button id="following" class="browse" aria-label="下一本"><svg viewBox="0 0 24 24" class="line" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span id="place" hidden></span>
     </div>
     <div class="actions">
       <button id="putBack"><svg viewBox="0 0 24 24" class="line" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg>放回书架</button>
-      <a id="openBook"><svg viewBox="0 0 24 24" class="line" aria-hidden="true"><use href="#turn"/></svg>翻开看看</a>
+      <a id="restart" hidden>从头翻</a>
+      <a id="openBook"><svg viewBox="0 0 24 24" class="line" aria-hidden="true"><use href="#turn"/></svg><span>翻开看看</span></a>
     </div>
     <span class="sr" id="selection" aria-live="polite"></span>
   </section>

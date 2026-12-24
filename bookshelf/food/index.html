@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#e8ddbc">
 <title>半日食光 · 美食回忆相册</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="reader.css?v=1db28bb000">
+<link rel="stylesheet" href="reader.css?v=1224a">
 <link rel="preload" href="media/disha.webp" as="image">
 </head>
 <body>
@@ -19,8 +19,25 @@
 <symbol id="bowl" viewBox="0 0 32 32"><path d="M3 15c1 8 5 12 13 12s12-4 13-12H3Zm8 14h10M9 11c4-3-3-3 1-7m6 7c4-4-4-4 0-9m6 9c4-3-3-3 1-7"/></symbol>
 <symbol id="again" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
 <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+<symbol id="air" viewBox="0 0 24 24"><path d="M2 9 22 2 15 22 11 13Z" fill="#ffcf78"/><path d="M2 9 22 2 11 13Z" fill="#fff8d9"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M4 3h16v12l-6 6H4Z" fill="#fff8d9"/><path d="M14 21v-6h6M8 8h8M8 12h4"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h18l-4-4M21 16H3l4 4"/></symbol>
 </defs>
 </svg>
+<section id="rotate" hidden aria-labelledby="rotate-title">
+ <a class="btn" href="../index.html#food" aria-label="返回书架"><svg><use href="#arrow"/></svg>书架</a>
+ <figure class="postcard">
+  <div id="preview" aria-hidden="true"></div>
+  <figcaption>半日食光 <span id="previewName"></span></figcaption>
+ </figure>
+ <svg class="phone" aria-hidden="true" viewBox="0 0 72 66">
+  <g><rect x="9" y="20" width="54" height="30" rx="5" fill="#fff8e9"/>
+   <path d="M57 30v10M17 27h15c3 0 4 1 4 3 0-2 1-3 4-3h12v15H40q-4 0-4 2 0-2-1-2-4-2H17zM36 30v14" stroke-width="1.4"/></g>
+  <path d="M43 5q14 1 18 10l-7-1m7 1 1-7M29 64q-14-1-18-10l7 1m-7-1-1 7" stroke="#a85a37"/>
+ </svg>
+ <h1 id="rotate-title">请将手机横过来</h1>
+ <button id="manual">已锁定竖屏？<span>手动横看</span></button>
+</section>
 <div id="desk">
  <div class="cloth" aria-hidden="true"></div>
  <div id="reader">
@@ -32,6 +49,7 @@
   <main aria-label="美食回忆相册">
     <div class="binding"></div>
     <div id="book"></div>
+    <svg id="flying" aria-hidden="true" hidden><use href="#air"/></svg>
   </main>
   <nav aria-label="翻页">
     <button id="prev" aria-label="上一页" class="round"><svg><use href="#arrow"/></svg></button>
@@ -42,9 +60,13 @@
  <div id="overlay" role="dialog" aria-modal="true" aria-label="相册目录" hidden>
   <button class="round" id="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
   <div id="dialogContent"></div>
+  <div id="zoomTools" hidden>
+   <button class="btn" id="swapView"><svg aria-hidden="true"><use href="#swap"/></svg><span>看插画</span></button>
+   <button class="btn" id="remember" aria-expanded="false" aria-controls="story"><svg aria-hidden="true"><use href="#bowl"/></svg><span>回看那天</span></button>
+  </div>
  </div>
  <p id="live" class="sr" aria-live="polite"></p>
 </div>
 <script src="photos.js?v=c8c7de1f80"></script>
-<script src="reader.js?v=3a3c6da519"></script>
+<script src="reader.js?v=1224a"></script>
 </body></html>

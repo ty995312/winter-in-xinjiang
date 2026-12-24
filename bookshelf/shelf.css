@@ -299,3 +299,78 @@ h1 svg:last-child{transform:scaleX(-1);margin-left:-.15em}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .glint{opacity:.8}
 }
+
+/* Keep the bindings in the light. Only the painted room changes with the hour. */
+#room::before,#room::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .85s;opacity:0}
+#room::before{z-index:-2;background:linear-gradient(#0a1932e8,#102238e3 74.4%,#39233787 74.8%,#3723378c 80.3%,#091d31e3 80.6%,#091831ed)}
+#room::after{
+  z-index:-1;
+  background:radial-gradient(ellipse 28% 63% at var(--lamp-x) 23%,#ffde927d,transparent 88%),
+             radial-gradient(ellipse 57% 53% at 50% 71%,#edab5247,transparent 85%)
+}
+#room{--lamp-x:clamp(48px,10.5vw,18dvh)}
+#room[data-light=night]::before,#room:is([data-light=night],[data-light=sunset])::after{opacity:1}
+#room[data-light=morning]::after{opacity:.82;background:linear-gradient(134deg,#fffabd91,transparent 25%,#fffdea55 43%,transparent 65%)}
+#room[data-light=sunset]::before{opacity:.82;background:linear-gradient(140deg,#ffb8668c,#ed99598c 46%,#97453e9c 87%)}
+#room[data-light=night] h1,#room[data-light=night] #hint,#room[data-light=night] #post .tag{color:#fff0cb;text-shadow:0 1px 4px #182129}
+#room[data-light=night] h1 svg{fill:#d7d68d}
+#room[data-light=night] .sun i{background:#fff8bc;box-shadow:0 0 5px 1px #fffbb8,0 0 13px 3px #ffc6559e}
+#room[data-season=winter] .sun i:nth-child(odd){animation-name:drift;top:-3%!important;background:white;box-shadow:0 0 4px 1px #d8eeffcc}
+#room:is([data-season=spring],[data-season=autumn]) .sun i:nth-child(4n){
+  top:-3%!important;width:clamp(7px,1.2dvh,18px)!important;height:clamp(4px,.7dvh,11px)!important;
+  background:#f7bca5;box-shadow:0 0 3px #ffeab6;border-radius:80% 5% 80% 16%;animation-name:petal
+}
+#room[data-season=autumn] .sun i:nth-child(4n){background:#d58742}
+@keyframes petal{0%{opacity:0}20%,70%{opacity:.84}50%{transform:translate(-4vw,33dvh) rotate(155deg)}100%{transform:translate(6vw,76dvh) rotate(320deg);opacity:0}}
+@keyframes drift{0%{opacity:0}18%,62%{opacity:.77}95%{opacity:0}100%{transform:translate(5vw,74dvh)}}
+#light{position:absolute;z-index:2;left:var(--lamp-x);top:0;transform:translateX(-50%);width:clamp(46px,min(8.4vw,13dvh),135px);padding-top:7dvh;transform-origin:50% 0;transition:transform .52s cubic-bezier(.25,1.6,.45,1)}
+#light::before{content:"";position:absolute;top:0;left:49%;height:calc(7dvh + 4px);width:max(1.7px,2.2%);background:linear-gradient(90deg,#563a20,#bc9655,#634223)}
+#light svg{display:block;width:100%;height:auto;filter:drop-shadow(1px 4px 4px #4d371744)}
+#light .bulb{fill:#f8e5ae}
+#room:is([data-light=night],[data-light=sunset]) .bulb{fill:#fffcdb;stroke:#ffedb8;filter:drop-shadow(0 1px 6px #ffde78)}
+#room[data-light=night] #light svg{filter:drop-shadow(0 9px 17px #ffdb739c)}
+#room:not([data-mode=shelf]) #light{pointer-events:none}
+#light:active{transform:translate(-50%,5%) rotate(-6deg)}
+#light:focus-visible,#room[data-light=night] :focus-visible{outline-color:#ffd483}
+@media(hover:hover){#light:hover{transform:translateX(-50%) rotate(5deg)}}
+@media(max-aspect-ratio:19/20){
+  #room{--lamp-x:8vw}
+  #room header{left:11%;right:26%}
+  #room header h1{font-size:min(6.25vw,4.3dvh)}
+  #light{width:max(44px,11vw);padding-top:3.6dvh}
+  #light::before{height:calc(3.6dvh + 2px)}
+}
+/* Independent hit area, separate from the spine's downward pull. */
+#bookmark{position:absolute;z-index:6;top:99.5%;width:max(44px,calc(var(--size)*.126));height:max(40px,calc(var(--size)*.14));transform:translateX(-50%);touch-action:none;user-select:none;-webkit-touch-callout:none}
+#room:not([data-mode=shelf]) :is(#bookmark,#peek){display:none}
+#rack:has(#bookmark:hover) .marked .ribbon,#rack:has(#bookmark:focus-visible) .marked .ribbon{transform:scaleY(1.09)}
+#peek{position:absolute;top:90%;left:50%;transform:translate(-50%,-50%) rotate(-1deg);display:flex;align-items:center;text-align:left;gap:.82em;padding:6px 14px 6px 7px;max-width:94vw;box-shadow:0 5px 13px #31230c40;border-radius:5px;z-index:6;background:#fff6dd;color:#503416;font-size:clamp(15px,2.3dvh,22px)}
+#peek img{width:clamp(46px,9.4dvh,98px);height:clamp(36px,7dvh,75px);object-fit:cover}
+#peek :is(small,strong){display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;max-width:min(56vw,20em)}
+#peek small{margin-top:.25em;color:#805c34;font-size:.83em}
+#peek svg{transform:rotate(180deg)}
+#peek:not([hidden])~#hint{visibility:hidden}
+.slot.fresh:not(.picked)::before{content:"新页";position:absolute;top:-5%;left:16%;padding:.12em .5em .7em;transform:rotate(-7deg);box-shadow:0 -2px 3px #5e330930;background:#ffecb9;color:#87351c;font:bold max(11px,calc(var(--h)*.036)) var(--hand);white-space:nowrap}
+#place{position:absolute;bottom:99%;left:50%;transform:translateX(-50%);background:#872d22;color:#fff2ce;padding:.45em .9em .4em;border-radius:5px 5px 0 0;white-space:nowrap;font:500 clamp(13px,2.1dvh,21px)/1.18 var(--hand);pointer-events:none}
+#restart{padding:0 .55em;text-shadow:0 1px 3px #0a3016;text-decoration:underline;text-underline-offset:.27em}
+@media(max-width:460px){
+  .actions{gap:.4em;font-size:clamp(14px,4.1vw,17px)}
+  .actions>*{padding:0 .72em;gap:.27em}
+  #restart{padding:0 .25em}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #inspect{padding-top:25px}
+  #place{bottom:calc(100% - 1px);font-size:12px}
+  #peek{top:90.8%;padding:3px 8px 3px 4px;gap:.45em;font-size:13px}
+  #peek img{width:38px;height:32px}
+}
+@media(max-height:395px) and (orientation:landscape){
+  #inspect{--span:min(67dvh,calc(100dvh - 105px))}
+}
+@media(hover:none) and (prefers-reduced-motion:no-preference){
+  #room[data-mode=shelf] #girl::after{animation:offer 4s 1.8s both}
+  @keyframes offer{0%,100%{opacity:0}17%,77%{transform:translate(-50%,-111%) rotate(-4deg);opacity:1}}
+}
+@media(hover:none) and (max-aspect-ratio:19/20){
+  #room[data-mode=shelf] #girl::after{left:105%;top:26%}
+}

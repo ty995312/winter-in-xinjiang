@@ -21,7 +21,7 @@ body,h1,p,figure{margin:0}
 body{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#e6dccf}
 img{display:block;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
 button{padding:0;appearance:none;background:none;color:inherit;border:0;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid #b7844e;outline-offset:4px}
 [hidden]{display:none!important}
 #pages{width:100%;min-width:0}
 .scene{width:min(100%,177.68svh);aspect-ratio:1672/941;position:relative;isolation:isolate;container-type:inline-size;margin:auto;touch-action:pan-y pinch-zoom;perspective:215cqw}
@@ -155,12 +155,92 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
   font:5.5cqw/1.2 "Kaiti SC",STKaiti,KaiTi,serif;letter-spacing:.13em}
 #rotate time{font:italic 3.8cqw/1.2 Baskerville,"Times New Roman",serif;letter-spacing:.09em;color:#815638}
 #rotate h1{font-size:clamp(20px,5.6vw,26px);font-weight:500;letter-spacing:.11em;margin:12px 0 4px}
-#rotate svg{width:66px;flex:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rotate>svg{width:66px;flex:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #manual{margin-bottom:auto;padding:12px;min-height:44px;font-size:14px;letter-spacing:.05em;color:#735031}
 #manual span{border-bottom:1px solid #a58566;padding-bottom:2px}
 @media (prefers-reduced-motion:no-preference){
-  #rotate g{transform-origin:36px 35px;animation:tilt 2.7s ease-in-out 2}
+  #rotate>svg g{transform-origin:36px 35px;animation:tilt 2.7s ease-in-out 2}
   @keyframes tilt{0%,15%{transform:rotate(-90deg)}60%,100%{transform:rotate(0deg)}}
+}
+/* Keep the book's margins clear. All exits and keepsakes share the page-turn baseline. */
+.book-links,.keepsakes{position:absolute;bottom:1.5%;z-index:5;display:flex;align-items:center;gap:.5cqw}
+.book-links{left:5.7%}
+.keepsakes{right:5.7%}
+.book-link{display:inline-flex;align-items:center;justify-content:center;gap:.4em;height:clamp(36px,3.1cqw,58px);
+  padding:0 .8em;color:#38352f;text-decoration:none;letter-spacing:.06em;white-space:nowrap;
+  font:clamp(14px,1.2cqw,21px)/1.1 "Kaiti SC",STKaiti,KaiTi,"Songti SC",serif;border-radius:100px}
+.book-link svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.book-link:active{background:#fff9ebae}
+.book-link.from,.book-link.mail-link{color:#743c24;background:#fff7e8c9;box-shadow:0 1px 2px #57250823}
+.book-link.mail-link{color:#fff9e9;background:#335169}
+.book-link[aria-pressed=true]{background:#325974;color:#fffbef}
+#rotate .book-links{position:static;gap:10px;margin:16px 0}
+#rotate .book-link{height:44px;font-size:16px}
+.snow-fall{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow-fall i{position:absolute;top:0;left:var(--x);width:var(--size);aspect-ratio:1;border-radius:50%;
+  background:#fff;box-shadow:0 0 .3cqw #fff,0 1px 1px #3558853d;animation:drift var(--speed) linear var(--delay) both}
+@keyframes drift{
+  from{transform:translate(-1cqw,-1cqw);opacity:0}
+  15%,77%{opacity:var(--strength)}
+  50%{transform:translate(var(--offset),16cqw)}
+  to{transform:translate(1.7cqw,34cqw);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .snow-fall i{animation:none;top:var(--still);opacity:var(--strength)}
+}
+@media screen and (max-height:540px),screen and (max-width:540px){
+  .book-links,.keepsakes{bottom:auto;top:88.1%;gap:1cqw}
+  .book-links{left:4%}
+  .keepsakes{right:4%}
+  .book-link{font-size:14px;height:44px;padding:0 .72em}
+}
+@container (max-width:590px){
+  .book-links{left:2%}
+  .keepsakes{right:2%}
+  .book-link{padding:0 .55em;font-size:13px}
+  .book-links:has(.from) .shelf span,.book-link.from svg{display:none}
+  .controls{gap:4px}
+}
+@container (max-width:440px){
+  .book-link span{display:none}
+  .book-link.from svg{display:block}
+  .book-link{width:40px}
+}
+/* The card can be opened directly from a shared link, even before rotating a phone. */
+#mail{background:#162d3ac9;backdrop-filter:blur(8px);--room:calc(var(--view-h) - var(--foot) - var(--head))}
+#mail[open]{padding:var(--head) var(--side) var(--foot);gap:clamp(12px,2.2vh,21px);overflow:auto}
+#mail .close{top:max(8px,var(--head));right:max(8px,var(--side));background:#183343bf}
+#card-stage{position:relative;width:min(1000px,calc(var(--view-w) - 2 * var(--side) - 120px),calc((var(--room) - 142px) * 1.6));
+  flex:none;aspect-ratio:1.6;perspective:1800px;display:block;touch-action:manipulation;transform:rotate(-1.4deg)}
+#card-sides{display:block;position:absolute;inset:0;transform-style:preserve-3d;transition:transform .74s cubic-bezier(.33,.08,.17,1)}
+#card-stage.flipped #card-sides{transform:rotateY(180deg)}
+.mail-side{position:absolute;inset:0;display:block;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:#fff8e9;box-shadow:0 12px 38px #08121670,0 2px 2px #0c283599;border-radius:2px;font-family:"Kaiti SC",STKaiti,KaiTi,"Songti SC",SimSun,serif}
+#card-back{transform:rotateY(180deg)}
+.mail-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:100%;z-index:1}
+.mail-actions button{padding:0 1em;line-height:1.2;min-height:42px;display:flex;align-items:center;justify-content:center;
+  gap:.4em;background:#10273377;border:1px solid #fff9e896;color:#fff9e8;font-size:clamp(13px,1.1vw,18px);letter-spacing:.04em;border-radius:24px}
+.mail-actions #copy-card{background:#fff7e6;color:#1b3c4e}
+#mail-status{font-size:14px;line-height:1.5;min-height:1.5em;text-align:center;color:#fff7e6;letter-spacing:.03em}
+#manual-link{width:min(calc(var(--view-w) - 40px),480px);border-radius:4px;border:0;padding:8px;font-size:16px;user-select:text}
+@media screen and (max-height:540px),screen and (max-width:540px){
+  #mail[open]{gap:11px}
+  #card-stage{width:min(calc(var(--view-w) - 2 * var(--side) - 34px),calc((var(--room) - 102px) * 1.6))}
+  .mail-actions{gap:6px}
+  .mail-actions button{padding:0 .8em;font-size:13px}
+  #mail-status{font-size:12px;max-width:90%}
+}
+@media screen and (max-width:470px) and (orientation:portrait){
+  html:not(.sideways) #mail[open]{gap:18px}
+  html:not(.sideways) .mail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  html:not(.sideways) .mail-actions button{font-size:14px;padding:0 1.15em}
+}
+@media(hover:hover){
+  .book-link:hover{background:#fff8e6;color:#58331c}
+  .mail-actions button:hover{background:#ffffff30}
+}
+@media(prefers-reduced-motion:reduce){
+  #card-sides{transition:none}
 }
 @page{size:2000px 1120px;margin:0}
 .export body{display:block;min-height:0;background:#fff}
@@ -170,7 +250,7 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .scene+.scene{break-before:page}
-  #rotate,.controls,.edge,dialog{display:none!important}
+  #rotate,.controls,.edge,dialog,.book-links,.keepsakes,.snow-fall{display:none!important}
 }
 </style>
 </head>
@@ -191,6 +271,25 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
   <button id="manual">已锁定竖屏？<span>手动横看</span></button>
 </section>
 <main id="pages" aria-label="新疆，照片与画"></main>
+<template id="shelf-links">
+  <nav class="book-links" aria-label="返回">
+    <a class="book-link shelf" href="./bookshelf/#winter" aria-label="返回书架">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4h5v16H3Zm5 0V4h5v16H8Zm7-14 4-1 3 14-4 1-3-14ZM3 16h10"/></svg><span>书架</span>
+    </a>
+  </nav>
+</template>
+<template id="keepsakes">
+  <div class="keepsakes">
+    <button class="book-link" id="snow" aria-label="下点雪" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M9 3l3 3 3-3m-6 18 3-3 3 3M2.5 6.5l19 11M3 10.1 6.8 9 6 5m12 14-.8-4 3.8-1.1M2.5 17.5l19-11M3 13.9 6.8 15 6 19M18 5l-.8 4 3.8 1.1"/></svg>
+      <span>下点雪</span>
+    </button>
+    <button class="book-link mail-link" id="card-open" aria-label="打开赛里木湖明信片" aria-haspopup="dialog" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="2"/><path d="M13 7v10M5 10h4M5 14h5M16.5 7.5h3v3h-3z"/></svg>
+      <span>明信片</span>
+    </button>
+  </div>
+</template>
 <template id="wish-left">
   <div class="exchange question">
     <img src="media/wish-boy.webp" draggable="false" alt="我问">
@@ -224,6 +323,52 @@ dialog[open]{display:flex;flex-direction:column;align-items:center;justify-conte
   <button class="close" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></svg></button>
   <button id="show" aria-label="切换原照与改绘"><img id="art" alt=""><img id="photo" alt=""></button>
   <div class="compare"><span id="kind" aria-live="polite"></span><button id="hold"></button></div>
+</dialog>
+<dialog id="mail" aria-label="赛里木湖的明信片">
+  <button class="close" aria-label="回到画册"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m-14 0L19 5"/></svg></button>
+  <button id="card-stage" aria-label="赛里木湖的美好时刻，点击翻到背面" autofocus>
+    <span id="card-sides">
+      <svg class="mail-side" id="card-front" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" aria-hidden="true">
+        <rect width="1600" height="1000" fill="#fff8e9"/>
+        <image x="40" y="36" width="1520" height="855" data-src="media/jeep-man.webp"/>
+        <text x="54" y="966" fill="#2b485e" font-size="50" letter-spacing="5">赛里木湖的美好时刻</text>
+        <text x="1540" y="963" text-anchor="end" font-size="42" fill="#764728" font-family="Georgia,serif" font-style="italic" letter-spacing="3">2026.12.05 — 12.12</text>
+      </svg>
+      <svg class="mail-side" id="card-back" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" aria-hidden="true">
+        <rect width="1600" height="1000" fill="#fff8e9"/>
+        <path d="M28 30H1572V970H28Z" fill="none" stroke="#a84e34" stroke-width="10" stroke-dasharray="40 78"/>
+        <path d="M28 30H1572V970H28Z" fill="none" stroke="#476780" stroke-width="10" stroke-dasharray="40 78" stroke-dashoffset="-59"/>
+        <path d="M856 118V882" stroke="#b7956e" stroke-width="2"/>
+        <text x="122" y="248" font-family="Georgia,serif" font-style="italic" fill="#a44732" font-size="47" letter-spacing="4">2026.12.05 — 12.12</text>
+        <g font-size="75" letter-spacing="3" fill="#293e54">
+          <text x="122" y="431">今年最想完成的</text><text x="122" y="545">一件事是什么？</text>
+          <text x="122" y="764" font-size="98" fill="#a44732">去新疆。</text>
+        </g>
+        <path d="M122 806Q327 787 488 804Q331 797 122 813Z" fill="#cea057"/>
+        <image x="900" y="373" width="630" height="568" data-src="media/wish-girl.webp"/>
+        <g transform="translate(1294 84)">
+          <rect width="208" height="243" fill="#be522f" stroke="#fff8e9" stroke-dasharray="9 10" stroke-width="16"/>
+          <rect x="18" y="19" width="172" height="205" stroke="#fff3d5" fill="none" stroke-width="3"/>
+          <path d="M37 96 164 61 115 181 85 131Z" fill="#fff8e9"/>
+          <path d="m85 131 79-70-65 81-14 25Z" fill="#e6b569"/>
+        </g>
+        <g transform="translate(1220 234) rotate(-16)" stroke="#29455a" opacity=".85">
+          <path d="M-104-24c-58 32-126-36-205 0m205 35c-58 32-126-36-205 0m205 35c-58 32-126-36-205 0" stroke-width="4" fill="none"/>
+          <circle r="112" stroke-width="5" fill="none"/><circle r="100" stroke-width="2" fill="none"/>
+          <path d="M-70 6H70" stroke-width="2"/>
+          <g text-anchor="middle" fill="#29455a" font-size="45" letter-spacing="5"><text y="-16">北疆</text><text y="62">冬日</text></g>
+        </g>
+      </svg>
+    </span>
+  </button>
+  <div class="mail-actions">
+    <button id="flip-card">翻到背面</button>
+    <button id="save-card">保存正面</button>
+    <button id="copy-card">复制卡片链接</button>
+    <button id="copy-page">复制画册链接</button>
+  </div>
+  <p id="mail-status" role="status"></p>
+  <input id="manual-link" aria-label="长按复制链接" readonly hidden>
 </dialog>
 <script>
 const assets = { paper:'media/linen.webp', paint:'media/swatches.webp' };
@@ -270,7 +415,7 @@ const spreadName=n=>n===intro?'序 · 去新疆':views[n].name;
 function hashIndex(){
   const key=location.hash.slice(1);
   // The first shared #8 URL pointed to the high five by the lake.
-  if(key==='8'||key==='sayram')return views.length-1;
+  if(key==='8'||key==='sayram'||key==='postcard')return views.length-1;
   if(key==='snowman')return 7;
   const n=Number(key);
   return Number.isInteger(n)&&n>=1&&n<=views.length?n-1:intro;
@@ -318,7 +463,158 @@ function scene(n){
   leaf(s,n,'right');
   return s;
 }
+const last=views.length-1;
+const mail=document.querySelector('#mail'),stage=document.querySelector('#card-stage');
+const readerHash=n=>n===intro?'#intro':n===7?'#snowman':'#'+(n+1);
+function remember(){
+  const progress={hash:active===last?'#sayram':readerHash(active),
+    label:active===intro?'序':'第 '+(active+1)+' 幅',title:spreadName(active),
+    thumb:active===intro?'media/wish-art.webp':views[active].right};
+  try{
+    localStorage.setItem('memory-shelf.progress.winter',JSON.stringify(progress));
+    localStorage.setItem('memory-shelf.last-book','winter');
+  }catch{}
+}
+function shelfLinks(){
+  const links=document.querySelector('#shelf-links').content.cloneNode(true);
+  const params=new URLSearchParams(location.search);
+  const first=params.get('shot')==='1';
+  const track={
+    food:[first?'回到晚饭':'回到千层','./bookshelf/food/#24-'+(first?'1':'2')],
+    story:['回到第一问','./bookshelf/story/#1']
+  };
+  const from=params.get('from');
+  if(Object.hasOwn(track,from)){
+    const link=tag('a','book-link from',links.querySelector('nav'));
+    link.href=track[from][1];
+    link.setAttribute('aria-label',track[from][0]);
+    link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v3"/></svg>';
+    tag('span','',link).textContent=track[from][0];
+  }
+  return links;
+}
+let snowTimer;
+function stopSnow(){
+  clearTimeout(snowTimer);
+  book.querySelectorAll('.snow-fall').forEach(el=>el.remove());
+  const toggle=document.querySelector('#snow');
+  toggle.setAttribute('aria-pressed','false');
+  toggle.querySelector('span').textContent='下点雪';
+}
+function snow(){
+  if(busy)return;
+  if(book.querySelector('.snow-fall')){stopSnow();return}
+  const toggle=document.querySelector('#snow');
+  toggle.setAttribute('aria-pressed','true');
+  toggle.querySelector('span').textContent='停雪';
+  for(const pane of book.querySelectorAll('.picture')){
+    const layer=tag('div','snow-fall',pane);
+    layer.setAttribute('aria-hidden','true');
+    for(let i=0;i<52;i++){
+      const flake=tag('i','',layer);
+      const r=Math.random;
+      flake.style.cssText='--x:'+100*r()+'%;--size:'+(0.14+0.48*r())+'cqw;--speed:'+(3.4+3.4*r())+
+        's;--delay:'+(5*r()-2.8)+'s;--offset:'+(7*r()-3.5)+'cqw;--strength:'+(0.4+0.56*r())+';--still:'+100*r()+'%';
+    }
+  }
+  snowTimer=setTimeout(stopSnow,9000);
+}
+const mailStatus=document.querySelector('#mail-status'),manualLink=document.querySelector('#manual-link');
+function setCardSide(back){
+  stage.classList.toggle('flipped',back);
+  const action=back?'翻到正面':'翻到背面';
+  stage.setAttribute('aria-label',(back?'今年最想完成的一件事是什么？去新疆。':'赛里木湖的美好时刻。')+action);
+  document.querySelector('#flip-card').textContent=action;
+  document.querySelector('#save-card').textContent=back?'保存背面':'保存正面';
+  manualLink.hidden=true;
+  mailStatus.textContent=back?'北疆冬日 · 第一问':'轻点明信片，翻到故事的开头';
+}
+function openMail(){
+  if(busy||mail.open||active!==last)return;
+  if(detail.open)detail.close();
+  for(const img of mail.querySelectorAll('image[data-src]'))img.setAttribute('href',img.dataset.src);
+  setCardSide(false);
+  if(location.hash!=='#postcard'&&location.protocol!=='file:'){
+    history.pushState({winterMail:true},'','#postcard');
+  }
+  mail.showModal();
+}
+function closeMail(){
+  mail.close();
+  if(location.hash==='#postcard'){
+    if(history.state?.winterMail)history.back();
+    else history.replaceState(null,'','#sayram');
+  }
+  if(!pages.hidden)document.querySelector('#card-open').focus({preventScroll:true});
+}
+async function copyLink(card){
+  const url=new URL(location.href);
+  url.search='';
+  url.hash=card?'postcard':'sayram';
+  if(url.protocol==='file:')url.href='https://ty995312.github.io/winter-in-xinjiang/'+url.hash;
+  manualLink.hidden=true;
+  try{
+    await navigator.clipboard.writeText(url.href);
+    mailStatus.textContent=card?'明信片链接已复制':'画册这一页的链接已复制';
+  }catch{
+    manualLink.value=url.href;manualLink.hidden=false;
+    mailStatus.textContent='长按或按 Ctrl+C 复制链接';
+    manualLink.select();
+  }
+}
+async function saveCard(){
+  const rear=stage.classList.contains('flipped');
+  const button=document.querySelector('#save-card');
+  button.disabled=true;
+  mailStatus.textContent='正在装裱明信片…';
+  manualLink.hidden=true;
+  try{
+    // Render the same SVG as the visible face. Inline only the artwork already on this card.
+    const side=mail.querySelector(rear?'#card-back':'#card-front').cloneNode(true);
+    side.setAttribute('width','1600');side.setAttribute('height','1000');
+    side.style.fontFamily=getComputedStyle(document.querySelector('#card-front')).fontFamily;
+    const art=side.querySelector('image');
+    const response=await fetch(art.dataset.src);
+    if(!response.ok)throw new Error('Artwork unavailable');
+    const blob=await response.blob();
+    const src=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=reject;
+      reader.readAsDataURL(blob);
+    });
+    art.setAttribute('href',src);
+    const img=new Image();
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(side));
+    await img.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=1600;canvas.height=1000;
+    canvas.getContext('2d').drawImage(img,0,0);
+    const file=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!file)throw new Error('Export unavailable');
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(file);
+    link.download='赛里木湖明信片-'+(rear?'背面':'正面')+'.png';
+    mail.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    mailStatus.textContent='明信片已生成，请在浏览器下载中查看';
+  }catch{
+    mailStatus.textContent='暂时无法保存图片，可以复制明信片链接';
+  }finally{
+    button.disabled=false;
+  }
+}
+stage.onclick=document.querySelector('#flip-card').onclick=()=>setCardSide(!stage.classList.contains('flipped'));
+mail.querySelector('.close').onclick=closeMail;
+mail.onclick=e=>{if(e.target===mail)closeMail()};
+mail.oncancel=e=>{e.preventDefault();closeMail()};
+document.querySelector('#copy-card').onclick=()=>copyLink(true);
+document.querySelector('#copy-page').onclick=()=>copyLink(false);
+document.querySelector('#save-card').onclick=saveCard;
 function update(){
+  remember();
+  document.querySelector('#snow').hidden=active===intro||active===last;
+  document.querySelector('#card-open').hidden=active!==last;
   const position=controls.querySelector('output');
   position.classList.toggle('front',active===intro);
   position.textContent=active===intro?'序':number(active+1)+' / '+number(views.length);
@@ -335,8 +631,9 @@ function update(){
   }
 }
 async function go(n){
-  if(busy||n===active||n<intro||n>=views.length||detail.open)return;
+  if(busy||n===active||n<intro||n>=views.length||detail.open||mail.open)return;
   busy=true;
+  stopSnow();
   const ready=sources(n).map(src=>{const pic=new Image();pic.src=src;return pic.decode().catch(()=>{})});
   await Promise.race([Promise.all(ready),new Promise(resolve=>setTimeout(resolve,1200))]);
   const reverse=n<active, from=reverse?'left':'right', to=reverse?'right':'left';
@@ -360,7 +657,7 @@ async function go(n){
   oldBack.replaceWith(leaf(book,n,to));
   sheet.remove();
   active=n;
-  if(location.protocol!=='file:')history.replaceState(null,'',active===intro?'#intro':active===7?'#snowman':'#'+(active+1));
+  if(location.protocol!=='file:'&&!(active===last&&location.hash==='#postcard'))history.replaceState(null,'',readerHash(active));
   busy=false;
   update();
 }
@@ -408,6 +705,10 @@ hold.onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}}
 hold.onclick=e=>{if(e.detail===0)toggle()};
 hold.oncontextmenu=e=>e.preventDefault();
 function readingMode(manual=false){
+  try{
+    if(manual)sessionStorage.setItem('memory-shelf.sideways','1');
+    else manual=sessionStorage.getItem('memory-shelf.sideways')==='1';
+  }catch{}
   const sideways=manual&&portrait.matches;
   const prompt=portrait.matches&&!sideways;
   start=null;
@@ -424,11 +725,21 @@ if(mode){
     views.forEach((_,i)=>scene(i));
   }else scene(views[Number(mode)-1]?Number(mode)-1:intro);
 }else{
+  rotate.append(shelfLinks());
   readingMode();
   portrait.addEventListener('change',()=>readingMode());
   document.querySelector('#manual').onclick=()=>readingMode(true);
   book=scene(active);
-  window.addEventListener('hashchange',()=>go(hashIndex()));
+  book.append(shelfLinks(),document.querySelector('#keepsakes').content.cloneNode(true));
+  document.querySelector('#snow').onclick=snow;
+  document.querySelector('#card-open').onclick=openMail;
+  window.addEventListener('hashchange',async()=>{
+    if(mail.open&&location.hash!=='#postcard')mail.close();
+    if(detail.open)detail.close();
+    await go(hashIndex());
+    if(location.hash==='#postcard')openMail();
+  });
+  window.addEventListener('pageshow',e=>{if(e.persisted)remember()});
   edges=[-1,1].map(step=>{
     const edge=tag('button','edge '+(step===1?'next':'prev'),book);
     edge.setAttribute('aria-label',step===1?'向后翻页':'向前翻页');
@@ -448,6 +759,7 @@ if(mode){
     return button;
   });
   update();
+  if(location.hash==='#postcard')openMail();
   book.addEventListener('click',e=>{
     if(e.detail&&performance.now()<ignoreUntil){e.preventDefault();e.stopImmediatePropagation()}
   },true);
@@ -472,7 +784,12 @@ if(mode){
     }
   },{passive:false});
   document.addEventListener('keydown',e=>{
-    if(pages.hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(mail.open){
+      if(e.target!==manualLink&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();stage.click()}
+      return;
+    }
+    if(pages.hidden)return;
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
     e.preventDefault();
     if(detail.open){toggle();return}

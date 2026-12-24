@@ -17,6 +17,57 @@
   const title = i => all[i].getAttribute('aria-label')
   const indexOf = id => all.findIndex(a => a.id === id)
   const markKey = 'memory-shelf.last-book'
+  const ribbon=$('bookmark'), peek=$('peek'), place=$('place'), restart=$('restart'), light=$('light')
+  const scenes=['lake','coast','home','bedtime','move-in']
+  const volumes = {
+    food:{first:'#1',count:40,unit:'组',valid:/^#\d{1,3}(-\d{1,2})?$/},
+    winter:{first:'#intro',count:13,unit:'幅',valid:/^#(intro|[1-9]|1[0-3]|snowman|sayram)$/},
+    story:{first:'',count:140,unit:'页',valid:/^#\d{1,3}$/},
+    popup:{first:'#lake',count:scenes.length,unit:'幕',valid:/^#(lake|coast|home|bedtime|move-in)$/}
+  }
+  const getStored=key=>{try{return localStorage.getItem(key)}catch{return null}}
+  const store=(key,value)=>{try{localStorage.setItem(key,value)}catch{}}
+  function progress(i) {
+    const id=all[i]?.id
+    if (!id) return null
+    try {
+      const p=JSON.parse(getStored('memory-shelf.progress.'+id))
+      if (!p || typeof p.hash!=='string' || !volumes[id].valid.test(p.hash)) return null
+      if(typeof p.title!=='string'||typeof p.label!=='string')return null
+      return p
+    }catch{return null}
+  }
+  function surprise(i) {
+    const id=all[i].id, volume=volumes[id]
+    const n=id==='story'?2*(1+Math.floor(Math.random()*volume.count/2)):1+Math.floor(Math.random()*volume.count)
+    const hash=id==='popup'?scenes[n-1]:id==='winter'&&n===8?'snowman':n
+    return {hash:'#'+hash,label:'第 '+n+' '+volume.unit}
+  }
+  // The time of day only affects the scenery. The letter still checks server time.
+  let override='',period
+  function daylight(){
+    const date=new Date(Date.now()+8*3600000)
+    const hour=date.getUTCHours(),month=date.getUTCMonth()
+    period=hour<6||hour>=20?'night':hour<11?'morning':hour<17?'day':'sunset'
+    const current=room.dataset.light=override||period
+    const night=current==='night'
+    room.dataset.season=['winter','spring','summer','autumn'][Math.floor((month+1)%12/3)]
+    light.title=override?'恢复北京时间的灯光':night?'换成日光':'点亮夜灯'
+    light.setAttribute('aria-label',light.title)
+    light.setAttribute('aria-pressed',String(!!override))
+    light.hidden=false
+    const until=Date.parse('2027-01-01T00:00:00+08:00')-Date.now()
+    room.classList.toggle('new-year-eve',until>0 && until<=86400000)
+  }
+  daylight()
+  setInterval(daylight,60000)
+  light.onclick=()=>{
+    if(state!=='shelf')return
+    override=override?'':period==='night'?'day':'night'
+    daylight()
+    $('announce').textContent=override?(override==='night'?'夜灯亮了':'换成日光'):'已跟随北京时间'
+  }
+  let pendingPage, holdTimer, hideTimer, longHold=false
   let last = -1, active = -1, amount = 0, state = 'shelf'
   let frame = 0, trial = null, returnFocus = null, leavingFor = -1
   let geometry, nextTap = null, lastDrag = -Infinity, suppressUntil = -Infinity
@@ -44,18 +95,62 @@
   }
   function setMode(name) {
     room.dataset.mode = state = name
+    light.inert=name!=='shelf'
+    if(name!=='shelf')clearPeek()
+  }
+  function clearPeek(){
+    clearTimeout(holdTimer)
+    clearTimeout(hideTimer)
+    peek.hidden=true
+    ribbon.setAttribute('aria-expanded','false')
+  }
+  function previewMark(){
+    clearTimeout(hideTimer)
+    const p=progress(last)
+    if(state!=='shelf'||!p)return
+    $('miniTitle').textContent=p.title||title(last)
+    $('miniPage').textContent=title(last)+' · '+p.label
+    $('mini').src=typeof p.thumb==='string' && /^media\/[a-z0-9-]+\.webp$/i.test(p.thumb)
+      ?new URL(p.thumb,all[last].href).href:all[last].querySelector('.jacket img').src
+    peek.hidden=false
+    ribbon.setAttribute('aria-expanded','true')
+  }
+  function positionRibbon(){
+    if(last<0)return
+    const link=all[last]
+    ribbon.style.left=(link.offsetLeft+link.offsetWidth/2)+'px'
+    ribbon.style.setProperty('--size',link.offsetHeight+'px')
+  }
+  function displayNewPages(){
+    for(const link of all){
+      const prior=Number(getStored('memory-shelf.edition.'+link.id))
+      const fresh=prior>0&&prior<volumes[link.id].count
+      link.classList.toggle('fresh',fresh)
+      if(fresh)link.setAttribute('aria-description','这本书有新内容')
+      else link.removeAttribute('aria-description')
+    }
   }
   function bookmark(i) {
     if (i<0) return
     last = i
     all.forEach((a,j) => a.classList.toggle('marked',j === last))
-    boy.dataset.tip = '上次那一本'
-    boy.setAttribute('aria-label','拿出上次看的《'+title(i)+'》')
-    try { localStorage.setItem(markKey,all[i].id) } catch {}
+    const p=progress(i)
+    boy.dataset.tip = p?'我帮你夹好了':'上次那一本'
+    boy.setAttribute('aria-label',p?'接着读《'+title(i)+'》'+p.label:'拿出上次看的《'+title(i)+'》')
+    store(markKey,all[i].id)
+    ribbon.hidden=false
+    positionRibbon()
+    ribbon.setAttribute('aria-label','拿出上次看的《'+title(i)+'》')
+    if(p){
+      ribbon.setAttribute('aria-label','继续《'+title(i)+'》'+p.label+'，长按预览')
+      $('hintText').textContent='点书脊选书，长按红书签预览'
+    }
+    displayNewPages()
   }
-  try { bookmark(indexOf(localStorage.getItem(markKey))) } catch {}
+  bookmark(indexOf(getStored(markKey)))
 
   function measure() {
+    positionRibbon()
     const bounds = el => {
       const {left, top, width:w, height:h} = el.getBoundingClientRect()
       return {x:left+w/2, y:top+h/2, w, h}
@@ -190,6 +285,7 @@
     cast.removeAttribute('style')
     books.forEach(b=>b.mount.style.removeProperty('--shift'))
     active = -1
+    pendingPage=null
     amount = 0
     shade.style.opacity = 0
   }
@@ -204,8 +300,14 @@
   function showPanel(focus='openCover') {
     setMode('preview')
     const name = '《'+title(active)+'》'
-    read.href = cover.href = all[active].href
-    cover.setAttribute('aria-label','翻开'+name)
+    const p=pendingPage||progress(active), url=all[active].href
+    read.href = cover.href = url+(p?.hash||'')
+    restart.href=url+volumes[all[active].id].first
+    restart.hidden=!p||p.hash===volumes[all[active].id].first
+    place.hidden=!p
+    place.textContent=p?(pendingPage?'纸飞机选了':'上次读到')+' · '+p.label:''
+    read.querySelector('span').textContent=p?(pendingPage?'翻到这页':'接着读'):'翻开看看'
+    cover.setAttribute('aria-label',read.querySelector('span').textContent+name+(p?p.label:''))
     inspect.setAttribute('aria-label',name+'的封面')
     prev.setAttribute('aria-label','上一本，'+title(wrap(active-1)))
     next.setAttribute('aria-label','下一本，'+title(wrap(active+1)))
@@ -213,7 +315,7 @@
     inspect.inert = false
     inspect.removeAttribute('aria-hidden')
     rack.inert = true
-    $('selection').textContent = name
+    $('selection').textContent = name+place.textContent
     $(focus).focus({preventScroll:true})
   }
   function take(i, trigger = all[i]) {
@@ -250,14 +352,15 @@
       travel(1,505,()=>showPanel(again ? diff>0?'following':'previous' : 'openCover'))
     })
   }
-  function openReader() {
+  function openReader(url=read.href) {
     if (state !== 'preview' || trial) return
     leavingFor = active
     bookmark(active)
+    store('memory-shelf.edition.'+all[active].id,volumes[all[active].id].count)
     hidePanel()
     setMode('opening')
     draw(1)
-    const {solid} = books[active], url = all[active].href
+    const {solid} = books[active]
     const base = solid.style.transform
     const {w,h,y} = geometry.target
     const rise=(room.clientHeight/2-y)/h
@@ -271,6 +374,43 @@
     },()=>location.assign(url))
   }
 
+  function resume(trigger){
+    const p=progress(last)
+    if(!p || !['shelf','choosing'].includes(state) || trial)return
+    returnFocus=trigger
+    select(last)
+    setMode('taking')
+    travel(1,390,()=>{
+      setMode('preview')
+      openReader(all[last].href+p.hash)
+    })
+  }
+  ribbon.addEventListener('contextmenu',e=>e.preventDefault())
+  ribbon.onpointerdown=e=>{
+    if(!e.isPrimary || e.button!==0)return
+    longHold=false
+    ribbon.setPointerCapture(e.pointerId)
+    holdTimer=setTimeout(()=>{longHold=true;previewMark()},430)
+  }
+  ribbon.onpointerup=()=>clearTimeout(holdTimer)
+  ribbon.onpointercancel=clearPeek
+  ribbon.onfocus=()=>{if(ribbon.matches(':focus-visible'))previewMark()}
+  ribbon.onpointerenter=e=>{if(e.pointerType==='mouse')previewMark()}
+  ribbon.onpointerleave=e=>{
+    if(e.pointerType==='mouse'&&!longHold)hideTimer=setTimeout(clearPeek,500)
+  }
+  peek.onpointerenter=()=>clearTimeout(hideTimer)
+  peek.onpointerleave=e=>{if(e.pointerType==='mouse')clearPeek()}
+  ribbon.onblur=e=>{if(e.relatedTarget!==peek)clearPeek()}
+  ribbon.onclick=e=>{
+    if(!progress(last)){take(last,ribbon);return}
+    if(longHold && e.detail){longHold=false;return}
+    resume(ribbon)
+  }
+  peek.onclick=()=>resume(ribbon)
+  document.addEventListener('pointerdown',e=>{
+    if(!peek.contains(e.target)&&!ribbon.contains(e.target))clearPeek()
+  },true)
   // The companions offer shortcuts without hiding any of the four spines.
   function choose(sender) {
     if (state!=='shelf' || trial) return
@@ -303,6 +443,8 @@
     },()=>{
       sender.classList.remove('sending')
       flight.setAttribute('hidden','')
+      if(!random&&progress(i)){resume(sender);return}
+      if(random)pendingPage=surprise(i)
       take(i,sender)
     })
   }
@@ -414,10 +556,10 @@
   cover.addEventListener('pointerleave',()=>{
     if (!trial && state==='preview') levelCover()
   })
-  for(const link of [cover,read]) link.addEventListener('click',e=>{
+  for(const link of [cover,read,restart]) link.addEventListener('click',e=>{
     if (modified(e)) return
     e.preventDefault()
-    openReader()
+    openReader(link.href)
   })
   girl.onclick=()=>choose(girl)
   boy.onclick=()=>choose(boy)
@@ -438,14 +580,15 @@
         browse(dir)
       } else if(e.key==='Tab') {
         e.preventDefault()
-        const controls=[cover,prev,next,back,read]
+        const controls=[cover,prev,next,back,restart,read].filter(node=>!node.hidden)
         const pos=controls.indexOf(document.activeElement)
         controls[(pos + (e.shiftKey?-1:1) + controls.length)%controls.length].focus()
-      } else if(e.key===' ' && [cover,read].includes(e.target)) {
+      } else if(e.key===' ' && [cover,read,restart].includes(e.target)) {
         e.preventDefault()
-        openReader()
+        openReader(e.target.href)
       }
     } else if(state==='shelf') {
+      if(e.key==='Escape' && !peek.hidden){clearPeek();return}
       const pos=all.indexOf(document.activeElement)
       if(dir || e.key==='Home' || e.key==='End') {
         e.preventDefault()
@@ -490,8 +633,10 @@
   }
   window.addEventListener('hashchange',returnHash)
   window.addEventListener('pageshow',e=>{
+    daylight()
     if (returnHash()>=0) return
-    if (e.persisted && leavingFor>=0) reShelve(leavingFor)
+    bookmark(indexOf(getStored(markKey)))
+    if (e.persisted && leavingFor>=0) reShelve(last>=0?last:leavingFor)
     else if (performance.getEntriesByType('navigation')[0]?.type==='back_forward' && last>=0) reShelve(last)
     leavingFor=-1
   })
