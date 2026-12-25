@@ -10,9 +10,9 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" href="bindings.webp">
   <link rel="preload" as="image" href="shelfart.webp">
-  <link rel="stylesheet" href="shelf.css?v=1224b">
+  <link rel="stylesheet" href="shelf.css?v=1225j">
   <link rel="stylesheet" href="new-year.css?v=1224b">
-  <script defer src="shelf.js?v=1224b"></script>
+  <script defer src="shelf.js?v=1225j"></script>
   <script defer src="new-year.js?v=1224b"></script>
 </head>
 <body>
@@ -22,6 +22,15 @@
     <path id="arrow" d="m15 5-7 7 7 7"/>
     <g id="turn"><path d="M12 20c-2-2-5-2.5-10-2.5v-14c4.5-.4 8 .2 10 2.4 2-2.2 5.5-2.8 10-2.4v14c-5 0-8 .5-10 2.5Zm0 0V6"/></g>
     <g id="star"><path d="M0 -13C2 -3 3 -2 10 0C3 2 2 3 0 13C-2 3 -3 2 -10 0C-3 -2 -2 -3 0 -13Z" /></g>
+    <linearGradient id="foil" x2="1" y2=".6">
+      <stop stop-color="#bd853c"/><stop offset=".36" stop-color="#ffefae"/><stop offset=".68" stop-color="#e7b968"/><stop offset="1" stop-color="#ffdf9b"/>
+    </linearGradient>
+    <g id="crescent" fill="url(#foil)">
+      <path d="M50 7a34 34 0 1 0 32 46A31 31 0 0 1 50 7Z"/>
+      <use href="#star" transform="translate(64 25) scale(.93)"/>
+      <use href="#star" transform="translate(81 9) scale(.4)"/>
+      <circle cx="79" cy="34" r="2.4"/><circle cx="11" cy="15" r="2.5"/>
+    </g>
   </defs>
 </svg>
 <main id="room" data-mode="shelf">
@@ -58,6 +67,16 @@
     </a>
     <a id="popup" class="slot" href="popup/" aria-label="纸上奇遇" aria-haspopup="dialog">
       <span class="jacket"><img src="popupcover.webp" draggable="false" alt=""><b>纸上奇遇</b><small>立体绘本</small></span>
+    </a>
+    <a id="journal" class="slot" href="journal/" aria-label="晚安以后" aria-description="回忆故事录 · 第二册" aria-haspopup="dialog">
+      <span class="jacket">
+        <svg class="moon" viewBox="0 0 94 83" aria-hidden="true"><use href="#crescent"/></svg>
+        <b>晚安以后</b><small>回忆故事录 · 第二册</small>
+        <img src="story/heart-DKeXIkUJ.webp" draggable="false" alt="">
+        <span class="ornament" aria-hidden="true">✦</span>
+      </span>
+      <svg class="moon" viewBox="0 0 94 83" aria-hidden="true"><use href="#crescent"/></svg>
+      <span class="vignette" aria-hidden="true"></span>
     </a>
     <button class="companion" id="girl" aria-label="让纸飞机挑一页回忆" data-tip="随手翻一页" hidden>
       <span class="figure"></span>

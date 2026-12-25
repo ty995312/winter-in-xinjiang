@@ -23,6 +23,7 @@
     food:{first:'#1',count:40,unit:'组',valid:/^#\d{1,3}(-\d{1,2})?$/},
     winter:{first:'#intro',count:13,unit:'幅',valid:/^#(intro|[1-9]|1[0-3]|snowman|sayram)$/},
     story:{first:'',count:140,unit:'页',valid:/^#\d{1,3}$/},
+    journal:{first:'#day-1',count:31,unit:'篇',valid:/^#day-([1-9]|[12]\d|3[01])$/},
     popup:{first:'#lake',count:scenes.length,unit:'幕',valid:/^#(lake|coast|home|bedtime|move-in)$/}
   }
   const getStored=key=>{try{return localStorage.getItem(key)}catch{return null}}
@@ -40,7 +41,7 @@
   function surprise(i) {
     const id=all[i].id, volume=volumes[id]
     const n=id==='story'?2*(1+Math.floor(Math.random()*volume.count/2)):1+Math.floor(Math.random()*volume.count)
-    const hash=id==='popup'?scenes[n-1]:id==='winter'&&n===8?'snowman':n
+    const hash=id==='journal'?'day-'+n:id==='popup'?scenes[n-1]:id==='winter'&&n===8?'snowman':n
     return {hash:'#'+hash,label:'第 '+n+' '+volume.unit}
   }
   // The time of day only affects the scenery. The letter still checks server time.
@@ -78,6 +79,7 @@
     const parts = {link, solid:get('solid'), mount:get('mount'), shadow:get('slot-shadow'), cast:get('cast')}
     get('gold').textContent = title(i)
     get('board').append(link.querySelector('.jacket'))
+    if(link.id==='journal')get('spine').append(...link.querySelectorAll('.moon,.vignette'))
     link.append(model)
     link.draggable = false
     return parts
@@ -127,6 +129,7 @@
       const fresh=prior>0&&prior<volumes[link.id].count
       link.classList.toggle('fresh',fresh)
       if(fresh)link.setAttribute('aria-description','这本书有新内容')
+      else if(link.id==='journal')link.setAttribute('aria-description','回忆故事录 · 第二册')
       else link.removeAttribute('aria-description')
     }
   }
@@ -411,7 +414,7 @@
   document.addEventListener('pointerdown',e=>{
     if(!peek.contains(e.target)&&!ribbon.contains(e.target))clearPeek()
   },true)
-  // The companions offer shortcuts without hiding any of the four spines.
+  // The companions offer shortcuts without hiding any spines.
   function choose(sender) {
     if (state!=='shelf' || trial) return
     const random = sender === girl
@@ -608,7 +611,7 @@
     if(trial) finish({pointerId:trial.id,clientX:trial.x,clientY:trial.y},true)
   })
 
-  // Reader links carry #food, #winter, #story or #popup. The same motion also
+  // Reader links carry the ID of the returning book. The same motion also
   // handles a browser Back restoration whether this page was cached or rebuilt.
   function reShelve(i) {
     if (i<0) return
