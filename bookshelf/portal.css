@@ -1,0 +1,139 @@
+/* A narrow strip of the original wooden ledge is visible between sky and apron. */
+#room .winter-window {
+  --view: url("../media/valley-art.webp");
+  --haze: linear-gradient(#95c7e852,#d8ecfc45 80%,#c7e6ff66);
+  --apron: #183556;
+  position:absolute;inset:0;pointer-events:none;z-index:-3;
+}
+#room[data-light=night] .winter-window {
+  --view:url("../media/stars-art.webp");
+  --haze:linear-gradient(180deg,#09173557,#19407423 62%,#06153253);
+  --apron:#091933;
+}
+#room[data-light=sunset] .winter-window {
+  --view:url("../media/lake-print.webp");
+  --haze:linear-gradient(180deg,#efafa2a1,#ffa67150 60%,#5f559624);
+  --apron:#26355a;
+}
+.window-sky {
+  position:absolute;inset:0 0 25.7%;
+  background:var(--haze),var(--view) 50% 82% / 100% clamp(100%,106vw,139%) no-repeat;
+}
+.window-ledge {
+  position:absolute;inset:80.55% 0 0;
+  box-shadow:inset 0 7px 17px #1d141f33;
+  background:radial-gradient(ellipse at 50% -40%,#84bdea33,transparent 85%),var(--apron);
+}
+#room[data-light]::before{
+  opacity:1;
+  background:linear-gradient(transparent 74.2%,#66321c33 74.5%,#381a3094 80.2%,#0000 80.7%);
+}
+#room[data-light]::after {
+  opacity:1;
+  background:radial-gradient(ellipse 21% 48% at var(--lamp-x) 14%,#fffbd962,transparent 77%),
+             radial-gradient(ellipse at 53% 67%,#ffd8804f,transparent 60%);
+}
+#room[data-light=night]::after {
+  background:radial-gradient(ellipse 25% 48% at var(--lamp-x) 16%,#fff3ae75 0,#ffbc522b 32%,transparent 82%),
+             radial-gradient(ellipse 46% 32% at 50% 71%,#fdb25059,transparent 91%);
+}
+#room .sun{
+  background:repeating-linear-gradient(115deg,#fbfbff05 0 1px,transparent 1px 3px);
+}
+#room header h1, #room #post .tag{
+  color:#112f54;
+  text-shadow:0 1px 3px #fbfdff,0 0 8px #fbfdff;
+}
+#room[data-light=night] header h1,#room[data-light=night] #post .tag{
+  color:#ffefc3;text-shadow:0 1px 4px #192238,0 1px 10px #101831;
+}
+#room h1 svg{fill:#446688}
+#room[data-light=night] h1 svg{fill:#f4ca7a}
+#room .winter-year {
+  display:flex;align-items:center;gap:.5em;justify-content:center;
+  font:600 clamp(13px,min(1.33vw,2.1dvh),22px)/1.08 var(--hand);
+  color:#274366;letter-spacing:.18em;margin-bottom:.66em;
+}
+#room[data-light=night] .winter-year{color:#ffd58d;text-shadow:0 0 6px #0a152b}
+.winter-year span{font:italic 1.1em Georgia,serif;letter-spacing:.13em}
+.winter-year::before,.winter-year::after{
+  content:"";display:block;width:3.15em;height:1px;
+  background:linear-gradient(90deg,transparent,currentColor);
+}
+.winter-year::after{transform:scaleX(-1)}
+#room .winter-pass{
+  position:absolute;z-index:3;inset:82% env(safe-area-inset-right,0px) max(5.7%,env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px);
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  font:700 clamp(15px,min(4.75vw,3.12dvh),36px)/1.1 var(--hand);
+  pointer-events:none;
+}
+#room:not([data-mode=shelf]) .winter-pass,
+#peek:not([hidden])~.winter-pass{visibility:hidden}
+.winter-pass a{
+  display:flex;align-items:center;justify-content:center;min-height:min(44px,13.3dvh);
+  pointer-events:auto;
+  transform-origin:center;transition:transform .3s cubic-bezier(.25,1.54,.51,1),filter .34s;
+}
+#room .winter-pass a:focus-visible{outline:2px solid #ffcf71;outline-offset:3px}
+.report-pass{
+  transform:rotate(-1.3deg);filter:drop-shadow(0 .17em .2em #060f277d)
+}
+.report-paper{
+  --stub:28%;
+  --notch:radial-gradient(circle .24em at var(--stub) 0,#0000 95%,#000),radial-gradient(circle .24em at var(--stub) 100%,#0000 95%,#000);
+  color:#3c2a20;letter-spacing:.095em;position:relative;
+  display:grid;grid-template-columns:var(--stub) 17% auto 14%;align-items:center;justify-items:center;
+  width:11.8em;height:2.56em;
+  border-radius:.13em;
+  -webkit-mask:var(--notch);-webkit-mask-composite:source-in;
+  mask:var(--notch);mask-composite:intersect;
+  background:repeating-linear-gradient(-52deg,#ffe59420 0 1px,transparent 1px 3px),
+             linear-gradient(90deg,#a63c29,#bf4c32 var(--stub),#e4bc7b var(--stub),#fff4cb 32%,#fff5d7 76%,#ffdfa6);
+  box-shadow:inset 0 .05em .06em #fff5ae87,inset 0 -.06em .09em #96663d6b;
+}
+.report-paper::before{
+  content:"";position:absolute;inset:.15em;border-radius:.08em;
+  border:1px solid #d6a266;pointer-events:none;
+}
+.report-paper b{
+  color:#fff2ce;display:grid;place-content:center;font:700 1.04em Georgia,serif;
+  text-shadow:0 1px 1px #812d1a;letter-spacing:-.03em;
+  width:100%;height:100%;border-right:1.5px dashed #c18d60;padding-left:.07em;
+}
+.report-flake{width:1.2em;color:#b98136;margin-left:.19em;transition:transform .55s ease}
+.report-arrow{width:.93em;margin-right:.42em;color:#a1452d;transition:transform .3s ease}
+#room #hint,#room[data-light=night] #hint{
+  color:#d7e6fe;text-shadow:0 1px 2px #191d28;top:calc(96.25% - env(safe-area-inset-bottom,0px)*.52);
+  font-size:clamp(13px,min(3.6vw,1.97dvh),22px);
+}
+@media(hover:hover){
+  .report-pass:hover{transform:translateY(-6%) rotate(1deg);filter:drop-shadow(0 .12em .36em #ffdb754d)}
+  .report-pass:hover .report-arrow{transform:translateX(.13em)}
+  .report-pass:hover .report-flake{transform:rotate(60deg)}
+}
+.winter-pass a:active{transform:scale(.965)}
+@media(max-aspect-ratio:19/20){
+  #room .winter-pass{font-size:clamp(14px,min(5.45vw,3.35dvh),31px)}
+  #room .winter-year{font-size:clamp(11px,3.14vw,16px)}
+  .window-sky{background-size:cover}
+}
+@media(max-height:550px){
+  #room .winter-pass{inset-block:82.72% env(safe-area-inset-bottom,0px);font-size:clamp(13px,min(5.45vw,4dvh),22px)}
+  #room #hint,#room[data-light=night] #hint{
+    color:#123256;text-shadow:0 1px 3px #fdf3cf;top:calc((var(--baseline) - var(--h) - var(--perch))*.76);
+    font-size:min(3.4vw,3.1dvh);letter-spacing:.045em
+  }
+  #room[data-light=night] #hint{color:#f7e0b1;text-shadow:0 1px 3px #111d33}
+  #room .winter-year{display:none}
+  #room header{top:calc((var(--baseline) - var(--h) - var(--perch))*.36)}
+  #room #bookmark{height:max(24px,7.9dvh)}
+}
+@media(max-height:550px) and (max-aspect-ratio:19/20){
+  #room #hint{left:11%;right:26%;font-size:min(3.1vw,3dvh)}
+}
+@media(min-height:551px) and (max-height:720px) and (max-aspect-ratio:19/20){
+  #room .winter-pass{top:81.5%;bottom:max(6.3%,calc(env(safe-area-inset-bottom,0px) + 3%))}
+}
+@media(prefers-reduced-motion:reduce){
+  .winter-pass *{transition:none!important}
+}
